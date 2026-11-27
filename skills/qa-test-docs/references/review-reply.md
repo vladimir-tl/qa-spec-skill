@@ -19,7 +19,7 @@ The reader is a student. The goal is that they understand the rule and fix the e
 <Why — the rule in one sentence.>
 
 > **Was:** <original>
-> **Now:** <corrected>
+> **Suggested:** <corrected>
 
 What changed:
 - **<part>** — <what it adds>
@@ -38,13 +38,13 @@ What changed:
 <Offer to re-check after the fixes. If only part of the artifact was provided, say what you reviewed.>
 ```
 
-For several small issues of the same kind (e.g. three rows starting with «Проверить, что…»), group them under one heading and list Was → Now for each.
+For several small issues of the same kind (e.g. three rows starting with «Проверить, что…»), group them under one heading and list Was → Suggested for each.
 
 ## Request phrases
 
 | RU | EN |
 |---|---|
-| Поправь, пожалуйста, … на вариант из «Стало». | Please update … to the "Now" version. |
+| Поправь, пожалуйста, … на предложенный вариант. | Please update … to the "Suggested" version. |
 | Перепиши, пожалуйста, строку 3 как две отдельные проверки. | Please split row 3 into two separate checks. |
 | Добавь, пожалуйста, ожидаемый результат в шаг 2. | Please add an expected result to step 2. |
 | Как поправишь — присылай, проверю ещё раз. | Once it's updated, send it over and I'll check it again. |
@@ -60,13 +60,13 @@ Student sends: test case `TC-021 Create order`; requirement — an order with al
 > Название тест-кейса строится по формуле **объект / действие → результат → условие**, и результат в нём обязателен.
 >
 > > **Было:** `Create order`
-> > **Стало:** `Order created successfully with valid mandatory data`
+> > **Предлагаю:** `Order created successfully with valid mandatory data`
 >
 > Что изменилось:
 > - **`created successfully`** — результат: сразу видно, что это позитивный сценарий;
 > - **`with valid mandatory data`** — условие: отличает кейс от негативного «без обязательных полей».
 >
-> Поправь, пожалуйста, название TC-021 на вариант из «Стало».
+> Поправь, пожалуйста, название TC-021 на предложенный вариант.
 >
 > ---
 >
@@ -84,13 +84,13 @@ Student sends: test case `TC-021 Create order`; requirement — an order with al
 > A test case title follows the formula **object / action → outcome → condition**, and the outcome is required.
 >
 > > **Was:** `Create order`
-> > **Now:** `Order created successfully with valid mandatory data`
+> > **Suggested:** `Order created successfully with valid mandatory data`
 >
 > What changed:
 > - **`created successfully`** — the outcome: it's clear this is a positive scenario;
 > - **`with valid mandatory data`** — the condition: it separates this case from the negative "without mandatory data" one.
 >
-> Please update the TC-021 title to the "Now" version.
+> Please update the TC-021 title to the "Suggested" version.
 >
 > ---
 >

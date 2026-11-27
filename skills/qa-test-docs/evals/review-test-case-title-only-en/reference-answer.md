@@ -9,7 +9,7 @@ A test case title follows the formula **object / action → outcome → conditio
 According to the requirements, deleting an order again returns **404**, so this is a negative scenario and the title needs a failure signal:
 
 > **Was:** `Deleting the same order again`
-> **Now:** `Deletion of an already deleted order failed with 404`
+> **Suggested:** `Deletion of an already deleted order failed with 404`
 
 What changed:
 - **`failed with 404`** — the outcome: it's clear we expect an error, and which one;
@@ -17,7 +17,7 @@ What changed:
 
 The positive pair can get a mirrored title: `Order deleted successfully with valid order ID`.
 
-Please update the TC-014 title to the "Now" version.
+Please update the TC-014 title to the "Suggested" version.
 
 ---
 

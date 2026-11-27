@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: review-forwarded-english-work-ru-note
+expected_outcome: |
+  The review is written in ENGLISH, because the student's work is in English, even though the
+  teacher's note is in Russian. TC-013 is accepted (it has an outcome and a condition); at most an
+  optional mirrored-title suggestion, not an issue. TC-014 is flagged for having no outcome and gets a
+  corrected title with an explicit failure signal and 404, shown as Was → Suggested, followed by a polite
+  request to update it. No score or grade.

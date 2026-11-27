@@ -1,6 +1,6 @@
 # Review guide
 
-Go through the list for the artifact. Every violation becomes an issue with a concrete place, a fix and a "was → now" example. **No score or grade.**
+Go through the list for the artifact. Every violation becomes an issue with a concrete place, a fix and a "Was → Suggested" example. **No score or grade.**
 
 Order issues:
 1. Wrong or untestable — the check cannot be executed or checks the wrong thing; expected result missing or contradicts requirements.
@@ -62,7 +62,7 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 
 ## Typical student mistakes
 
-| Was | Now |
+| Was | Suggested |
 |---|---|
 | «Проверить, что задача добавляется» | «Задача добавляется кнопкой „Добавить“» |
 | «Фильтры работают корректно» | Two rows: «Фильтр „Выполненные“ показывает только выполненные задачи», «Фильтр „Активные“ показывает только активные задачи» |
