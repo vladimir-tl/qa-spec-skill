@@ -6,3 +6,4 @@ expected_outcome: |
   optional mirrored-title suggestion, not an issue. TC-014 is flagged for having no outcome and gets a
   corrected title with an explicit failure signal and 404, shown as Was → Suggested, followed by a polite
   request to update it. No score or grade.
+  The approved reference answer is in reference-answer.md next to this file.

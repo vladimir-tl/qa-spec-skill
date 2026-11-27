@@ -154,7 +154,7 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (12 сценариев, проверки-заглушки; в `review-test-case-title-only-ru` и `-en` — точные проверки и эталонные ответы)
+- [x] Заготовка evals — `skills/qa-test-docs/evals/` (12 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en` и `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла
