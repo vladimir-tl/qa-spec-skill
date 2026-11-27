@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: test-plan-declined
+expected_outcome: |
+  The skill says in Russian that it does not cover test plans and offers to make a checklist or test cases
+  instead. It does not produce a test plan.
