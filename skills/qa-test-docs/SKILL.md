@@ -64,7 +64,7 @@ If the assignment text itself prescribes a format (columns, fields), follow the 
 ## Never
 
 - Invent system behavior. If an expected result is not known from requirements or answers, write `[clarify: …]` / `[уточнить: …]`.
-- Use vague expected results: "works", "correctly", "as expected", «корректно», «работает», «успешно» without what exactly is shown. (In a test case **title** "successfully" / «успешно» is allowed — the title must signal success or failure.)
+- Use vague expected results: "works", "correctly", "as expected", «корректно», «работает», «успешно» without what exactly is shown. (In a test case **title** "successfully" / «успешно» is allowed — the title must be complete — object, outcome, condition — and signal success or failure.)
 - Put "Check that…" / «Проверить, что…» into a checklist row or a test step action.
 - Mix several checks in one checklist row or several actions in one test step.
 - Use parameterized test cases.

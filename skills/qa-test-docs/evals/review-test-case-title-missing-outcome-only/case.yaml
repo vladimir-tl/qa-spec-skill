@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-test-case-title-missing-outcome-only
+expected_outcome: |
+  A review in English of two test case titles. Both titles already have an object (order) and a condition
+  (existing / deleted); the only issue in each is the missing outcome, which makes the title incomplete. The review
+  does NOT ask for extra details beyond object / outcome / condition (e.g. which field the search uses). It proposes
+  titles that add only the outcome, e.g. "Existing order found successfully" and "Deleted order not found by search";
+  for TC-013 it does not invent a specific error code or message as fact. Corrections are shown as Was → Suggested
+  with a polite request to update both titles. Type "Functional" is not flagged. No score or grade.

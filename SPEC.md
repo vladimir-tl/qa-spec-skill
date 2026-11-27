@@ -123,12 +123,16 @@ Test Steps:
 
 - **ID:** уникальный, формат `TC-NNN`.
 - **Title** — обязательное поле. Формула: `<объект / действие> <результат> <условие>`.
+  - **MUST: название полное и однозначное** — в нём есть все три части: объект, результат, условие. Прочитав только название, нельзя понять его двумя способами. Условие может быть частью объекта (`existing order`, `already deleted order`). Неполное название — замечание при ревью.
   - **MUST: название явно указывает на успех или неуспех** — `created successfully`, `failed`, `is rejected`, `is not added`. Название без признака результата — замечание при ревью.
+  - **Объект конкретный, с деталями:** статус *чего* — `Order status`, `Payment status`, а не просто `status`. Предметная область любая, главное — чтобы из названия было понятно, что именно проверяется.
+  - Слова `validation`, `check`, `verification`, `test` **не считаются результатом** — они описывают процесс, а не исход.
+  - **Не требовать лишнего:** если объект и условие уже понятны и не хватает только результата — замечание только про результат. Не просить деталей сверх формулы (например, «по какому полю ищем»).
   - Условие отличает кейс от соседних (`with valid mandatory data` / `without mandatory data`).
   - Позитивный и негативный кейсы — пара с зеркальными названиями.
   - «successfully» / «успешно» в названии допустимы; в Expected Result — нет (там нужна конкретика).
   - Хорошо: `Order created successfully with valid mandatory data`, `Order creation failed without mandatory data`.
-  - Плохо: `Login as regular customer` (нет результата), `Order test 1`.
+  - Плохо: `Login as regular customer` (нет результата), `Order test 1`, `status validation` (статус чего? чем закончится?), `search for deleted order` (чем закончится поиск?).
 - **Type:** опционально. `Functional` / `UI` / `API` / `Security` / `Performance` / `Usability`.
 - **Suite:** функциональная область (`login`, `cart`, `profile`).
 - **Tags:** опционально, можно несколько. Отсутствие тегов — не ошибка. Допустимые:
@@ -154,7 +158,7 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (12 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en` и `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы)
+- [x] Заготовка evals — `skills/qa-test-docs/evals/` (14 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла

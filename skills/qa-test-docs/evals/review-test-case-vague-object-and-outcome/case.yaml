@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-test-case-vague-object-and-outcome
+expected_outcome: |
+  A review in English of two test case titles. For TC-007 it flags that the object is vague (status of what — it should
+  say order status), that "validation" is not an outcome, and that there is no condition. For TC-008 it acknowledges the
+  condition but flags the vague object and the missing outcome. It proposes mirrored titles with a concrete object, an
+  explicit outcome and a condition, e.g. "Order status displayed successfully with valid tracking code" and
+  "Order status lookup failed with 404 for incorrect tracking code", shown as Was → Suggested, with a polite request
+  to update both titles. No score or grade.

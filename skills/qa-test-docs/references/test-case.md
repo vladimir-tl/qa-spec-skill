@@ -5,7 +5,7 @@
 | EN | RU | Required | Rules |
 |---|---|---|---|
 | ID | ID | yes | `TC-NNN`, unique |
-| Title | Название | yes | **MUST signal success or failure** — see "Title" below |
+| Title | Название | yes | **MUST be complete and unambiguous, and signal success or failure** — see "Title" below |
 | Type | Тип | no | One of: `Functional`, `UI`, `API`, `Security`, `Performance`, `Usability` |
 | Suite | Набор (Suite) | no | Functional area: `login`, `cart`, `profile` |
 | Tags | Теги | no | Zero or more of: `Smoke`, `Regression`, `Positive`, `Negative`, `Localization`, `Accessibility` |
@@ -21,7 +21,11 @@ Parameterized tests are not used.
 
 Formula: **`<object / action> <outcome> <condition>`**
 
+- **MUST: the title is complete and unambiguous** — it has all three parts: object, outcome, condition. Reading only the title, it cannot be understood in two ways. The condition may be part of the object phrase (`existing order`, `already deleted order`). An incomplete title is an issue in review.
 - **MUST: the title says whether the scenario ends in success or failure** — `created successfully`, `failed`, `is rejected`, `is not added`. A title without an outcome is an issue in review.
+- **The object is specific, with details**: status *of what* — `Order status`, `Payment status`, not just `status`. Any domain is fine; what matters is that the title says exactly what is checked.
+- Words like `validation`, `check`, `verification`, `test` **are not an outcome** — they name a process, not a result.
+- **Don't ask for more than the formula.** If the object and condition are already clear and only the outcome is missing, the only issue is the missing outcome. Don't demand extra details such as which field the search uses.
 - The condition tells the case apart from its neighbours: `with valid mandatory data` / `without mandatory data`.
 - Positive and negative cases form a pair with mirrored titles.
 - "successfully" / «успешно» is fine in the title (short summary); it is still forbidden in Expected Result, which must be concrete.
@@ -33,6 +37,10 @@ Formula: **`<object / action> <outcome> <condition>`**
 | `User logged in successfully with valid customer credentials` | `Login as regular customer` | No outcome |
 | `Login failed with wrong password` | `Wrong password` | No object, no outcome |
 | `Deletion of an already deleted order failed with 404` | `Deleting the same order again` | Describes the action only; no outcome |
+| `Order status displayed successfully with valid tracking code` | `status validation` | Status of what? "validation" is not an outcome; no condition |
+| `Existing order found successfully` | `search for existing order` | Object and condition are fine; only the outcome is missing |
+| `Deleted order not found by search` | `search for deleted order` | Same — add only the outcome |
+| `Order status lookup failed with 404 for incorrect tracking code` | `status validation with incorrect tracking code` | Has a condition, but the object is vague and there is no outcome |
 
 If the requirements do not say what the outcome is (e.g. what happens on repeated deletion), the title cannot be written — ask (Create mode) or write `[clarify: expected outcome]` (Review mode).
 
