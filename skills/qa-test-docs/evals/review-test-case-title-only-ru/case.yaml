@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-test-case-title-only-ru
+expected_outcome: |
+  A review in Russian of the test case title only. It explains that "Deleting the same order again"
+  describes only the action and does not signal success or failure, reminds the formula
+  object/action → outcome → condition, and proposes a title with an explicit failure signal and 404,
+  e.g. "Deletion of an already deleted order failed with 404", shown as Was → Now with a short note on
+  what changed, and politely asks to update the TC-014 title to the corrected version. It does not invent issues in parts that were not provided and gives no score.
+  The approved reference answer is in reference-answer.md next to this file.
