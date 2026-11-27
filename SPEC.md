@@ -101,7 +101,7 @@ Priority: High
 
 ```
 TC-001
-Title:          Login as regular customer
+Title:          User logged in successfully with valid customer credentials
 Type:           Functional
 Suite:          login
 Tags:           Smoke                      (опционально)
@@ -118,7 +118,13 @@ Test Steps:
 ### Правила
 
 - **ID:** уникальный, формат `TC-NNN`.
-- **Title** — обязательное поле. Отвечает на вопрос «что проверяем».
+- **Title** — обязательное поле. Формула: `<объект / действие> <результат> <условие>`.
+  - **MUST: название явно указывает на успех или неуспех** — `created successfully`, `failed`, `is rejected`, `is not added`. Название без признака результата — замечание при ревью.
+  - Условие отличает кейс от соседних (`with valid mandatory data` / `without mandatory data`).
+  - Позитивный и негативный кейсы — пара с зеркальными названиями.
+  - «successfully» / «успешно» в названии допустимы; в Expected Result — нет (там нужна конкретика).
+  - Хорошо: `Order created successfully with valid mandatory data`, `Order creation failed without mandatory data`.
+  - Плохо: `Login as regular customer` (нет результата), `Order test 1`.
 - **Type:** опционально. `Functional` / `UI` / `API` / `Security` / `Performance` / `Usability`.
 - **Suite:** функциональная область (`login`, `cart`, `profile`).
 - **Tags:** опционально, можно несколько. Отсутствие тегов — не ошибка. Допустимые:
@@ -144,7 +150,7 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (8 сценариев, проверки-заглушки)
+- [x] Заготовка evals — `skills/qa-test-docs/evals/` (9 сценариев, проверки-заглушки)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла

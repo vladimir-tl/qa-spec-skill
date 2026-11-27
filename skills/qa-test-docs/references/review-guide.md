@@ -29,7 +29,8 @@ Order issues:
 
 ## Test case
 
-- [ ] ID `TC-NNN`, unique; Title present and says what is checked.
+- [ ] ID `TC-NNN`, unique; Title present.
+- [ ] **Title signals success or failure** (MUST) and follows `<object / action> <outcome> <condition>`.
 - [ ] Type (if set) is one of the allowed values; Tags (if set) are from the allowed list.
 - [ ] Preconditions describe state and hold the concrete test data; they do not reference other test cases.
 - [ ] Steps contain no test data that should be in Preconditions.
@@ -68,6 +69,8 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Test data: «валидное имя» | `Anna` |
 | Test data: «2, 50 символов» in one row | Two rows, one value each |
 | Step Expected Result empty | "Password is entered and masked" |
+| Test case title: "Deleting the same order again" | "Deletion of an already deleted order failed with 404" |
+| Test case title: "Login as regular customer" | "User logged in successfully with valid customer credentials" |
 | Expected Result: "Login successful" | "Redirect to dashboard; username shown in the header" |
 | Preconditions: "Run TC-001" | "User is logged in as `customer@test.com`" |
 | Bug title: «Не работает смена пароля» | «Смена пароля: ошибка „Что-то пошло не так“ при нажатии „Сменить пароль“» |

@@ -5,7 +5,7 @@
 | EN | RU | Required | Rules |
 |---|---|---|---|
 | ID | ID | yes | `TC-NNN`, unique |
-| Title | Название | yes | Answers "what do we check": `Login as regular customer`, not `Login test 1` |
+| Title | Название | yes | **MUST signal success or failure** — see "Title" below |
 | Type | Тип | no | One of: `Functional`, `UI`, `API`, `Security`, `Performance`, `Usability` |
 | Suite | Набор (Suite) | no | Functional area: `login`, `cart`, `profile` |
 | Tags | Теги | no | Zero or more of: `Smoke`, `Regression`, `Positive`, `Negative`, `Localization`, `Accessibility` |
@@ -16,6 +16,27 @@
 
 There is **no Priority** field. Important cases are marked with the `Smoke` tag.
 Parameterized tests are not used.
+
+## Title
+
+Formula: **`<object / action> <outcome> <condition>`**
+
+- **MUST: the title says whether the scenario ends in success or failure** — `created successfully`, `failed`, `is rejected`, `is not added`. A title without an outcome is an issue in review.
+- The condition tells the case apart from its neighbours: `with valid mandatory data` / `without mandatory data`.
+- Positive and negative cases form a pair with mirrored titles.
+- "successfully" / «успешно» is fine in the title (short summary); it is still forbidden in Expected Result, which must be concrete.
+
+| Good | Bad | Why bad |
+|---|---|---|
+| `Order created successfully with valid mandatory data` | `Create order` | No outcome, no condition |
+| `Order creation failed without mandatory data` | `Order test 2` | Says nothing about what is checked |
+| `User logged in successfully with valid customer credentials` | `Login as regular customer` | No outcome |
+| `Login failed with wrong password` | `Wrong password` | No object, no outcome |
+| `Deletion of an already deleted order failed with 404` | `Deleting the same order again` | Describes the action only; no outcome |
+
+If the requirements do not say what the outcome is (e.g. what happens on repeated deletion), the title cannot be written — ask (Create mode) or write `[clarify: expected outcome]` (Review mode).
+
+RU: `Заказ успешно создан с заполненными обязательными полями` / `Заказ не создаётся без обязательных полей`.
 
 ## Rules
 
@@ -30,7 +51,7 @@ Parameterized tests are not used.
 
 ```
 TC-001
-Title:          Login as regular customer
+Title:          User logged in successfully with valid customer credentials
 Type:           Functional
 Suite:          login
 Tags:           Smoke, Positive
@@ -49,7 +70,7 @@ Negative pair:
 
 ```
 TC-002
-Title:          Login with wrong password is rejected
+Title:          Login failed with wrong password
 Type:           Functional
 Suite:          login
 Tags:           Negative
