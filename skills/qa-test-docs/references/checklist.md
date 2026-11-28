@@ -16,6 +16,8 @@
 
 If the assignment prescribes columns, use the assignment's columns.
 
+**List format (before a run)** — also valid, e.g. in a test management tool: ID (`CL-1`), Title, Description (environment / scope), numbered Items. No Status column is needed until the checklist is run — its absence is **not** an issue.
+
 When creating a checklist, leave Status (and Comment) empty — the student fills them during the run.
 
 ## Status and comment
@@ -30,7 +32,9 @@ When creating a checklist, leave Status (and Comment) empty — the student fill
   - «Пустая задача не добавляется» / "An empty task is not added"
 - The statement **is** the expected result — there is no separate expected-result column.
 - **No** «Проверить, что…» / "Check that…" / "Verify…".
-- **One row = one check.** "Task is added and the counter increases" → two rows.
+- **One row = one check.** "Task is added and the counter increases" → two rows: different elements, and one can fail while the other passes.
+  - **Allowed in one row:** two properties of the **same UI element** seen in one look or one action — «The logo and the page title are shown», «Login and Password fields have labels and placeholders», «The password is masked and can be shown with the eye icon», «Error messages are red and shown next to the field they belong to». Do not flag these.
+  - **Split** when the row joins different features, different actions, or results that are checked separately («Задача добавляется и счётчик увеличивается», «Фильтры работают»).
 - Negative checks are statements too: «Задача из одних пробелов не добавляется».
 - Be specific: «Фильтр „Выполненные“ показывает только выполненные задачи», not «Фильтры работают».
 
@@ -50,6 +54,24 @@ When creating a checklist, leave Status (and Comment) empty — the student fill
 | 6 | Пустое имя не принимается | *(пусто)* | |
 
 For long strings write the length explicitly, as above.
+
+## Good example (list format, UI)
+
+```
+CL-1  Login page UI
+Description: Desktop browser, window at least 1280 px wide.
+
+1. The logo and the page title are shown
+2. Login and Password fields have labels and placeholders
+3. The password is masked and can be shown with the eye icon
+4. Tab moves focus: Login → Password → Sign in
+5. Enter in the Password field submits the form
+6. The "Forgot password?" link opens the recovery page
+7. Error messages are red and shown next to the field they belong to
+8. Error messages are hidden when fields are correct
+```
+
+Why it is good: every item is a statement of expected behavior, concrete (names the fields, keys, link), covers keyboard access (Tab, Enter) and both sides of error messages (shown / hidden); the environment is stated once in Description. When reviewing a checklist like this, say what is good and do not invent issues.
 
 ## Good example (basic format)
 

@@ -11,7 +11,8 @@ Order issues:
 
 - [ ] Format fits the situation: test-data column present when checks rely on input values (or the assignment's format is followed).
 - [ ] Each row is a statement of expected behavior; no «Проверить, что…» / "Check that…".
-- [ ] One row = one check (watch for «и» / "and" joining two checks).
+- [ ] One row = one check (watch for «и» / "and" joining two checks). Two properties of the same UI element seen at once (logo and title, label and placeholder) are fine — not an issue.
+- [ ] List format without Status (before a run) is valid — not an issue.
 - [ ] Statements are specific: «Фильтры работают» is too vague.
 - [ ] Negative checks are present (empty, spaces only, invalid values).
 - [ ] Test data is concrete; one value per row; no «валидное значение».

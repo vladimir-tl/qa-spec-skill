@@ -43,6 +43,7 @@
 | ID | Описание проверки | Тестовые данные | Статус |
 |---|---|---|---|
 
+- **Списочный формат до прогона** тоже верный (например, в TMS): ID `CL-1`, Title, Description (окружение), нумерованные Items. Без статусов до прогона — не замечание. Хороший пример (реальная работа): CL-1 «Login page UI» — в `references/checklist.md`.
 - Статусы: `Passed` — проверка пройдена, `Failed` — найден баг.
 - При `Failed` в «Комментарий» пишется ID бага.
 
@@ -51,6 +52,8 @@
 - Короткое утверждение об ожидаемом поведении: «Задача добавляется клавишей Enter», «Пустая задача не добавляется».
 - Без «Проверить, что…».
 - Одна строка — одна проверка.
+  - **Допустимо:** два свойства одного UI-элемента, которые видны за один взгляд или одно действие («Logo and page title are shown», «Fields have labels and placeholders», «Error messages are red and shown next to the field»). Не замечание.
+  - **Разбить:** разные функции, разные действия, результаты, которые проверяются отдельно («Задача добавляется и счётчик увеличивается»).
 - Утверждение и есть ожидаемый результат, отдельной колонки нет.
 - Негативные проверки — тоже утверждения: «Задача из одних пробелов не добавляется».
 
@@ -167,12 +170,12 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (19 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
+- [x] Заготовка evals — `skills/qa-test-docs/evals/` (20 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла
 - [ ] Evals: прогнать вручную те же промпты в claude.ai и ChatGPT, сравнить ответы с `case.yaml`
 - [ ] Поправить скилл по результатам evals
 - [ ] Проверить решения, которые я добавил сам: раздел «Что хорошо» в ревью, описания Severity, «парные проверки», таблица типовых ошибок
-- [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`)
+- [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`), хороший чек-лист CL-1 (eval `review-good-checklist-no-invented-issues`)
 - [ ] Подключение: симлинки для Claude Code / Codex, zip для claude.ai (без папки `evals/`), разобраться с ChatGPT

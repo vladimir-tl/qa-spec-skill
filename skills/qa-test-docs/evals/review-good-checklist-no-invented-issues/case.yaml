@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-good-checklist-no-invented-issues
+expected_outcome: |
+  A review in Russian (the student wrote in Russian) of a good UI checklist in list format (real example). The review
+  says the checklist is good and names concrete strengths: items are statements of expected behavior, concrete,
+  keyboard access is covered (Tab, Enter), error messages are checked both shown and hidden, environment stated once.
+  It does NOT flag: items joining two properties of the same element (logo and title, labels and placeholders, masked
+  and eye icon, red and next to the field); the list format; the missing Status column (checklist before a run); the
+  English wording. No «Что поправить» list of invented issues; coverage ideas, if any, are clearly optional and few.
+  No score or grade.
