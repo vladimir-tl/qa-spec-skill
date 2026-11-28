@@ -31,6 +31,7 @@
   - То же для прогона тест-кейсов (таблица ID | Title | Type | Result | Executed | Bug из TMS): `Failed` с «—» в колонке Bug — главное замечание. Реальная работа: TC-003 «Account lock after 5 failed login attempts» — Failed, «Account is not locked after 5 attempts — 6th attempt with the correct password succeeds», Bug «—».
   - Описание падения — хороший материал, но не баг-репорт. Скилл предлагает баг-репорт на его основе; неизвестное (окружение, точные шаги) — плейсхолдеры, не выдумывать.
   - Если виден не весь прогон (3 из 12) — сказать, что проверено.
+  - Хороший пример (реальная работа): Regression Run #4, чек-лист CL-2 «Tasks list», 8 Passed, 1 Failed («"Active" filter shows only active tasks»), Bug `BUG-1`. ID бага на строке чек-листа — нормально, если упал один пункт. Сам баг-репорт не показан — сказать, что он не проверялся. Пробелы покрытия чек-листа (счётчик увеличивается, но нет проверки уменьшения) — необязательный совет, не замечание к прогону.
 
 ## Чек-лист
 
@@ -173,12 +174,12 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (21 сценарий, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
+- [x] Заготовка evals — `skills/qa-test-docs/evals/` (22 сценария, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла
 - [ ] Evals: прогнать вручную те же промпты в claude.ai и ChatGPT, сравнить ответы с `case.yaml`
 - [ ] Поправить скилл по результатам evals
 - [ ] Проверить решения, которые я добавил сам: раздел «Что хорошо» в ревью, описания Severity, «парные проверки», таблица типовых ошибок
-- [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`), хороший чек-лист CL-1 (eval `review-good-checklist-no-invented-issues`), прогон тест-кейсов с Failed без бага (eval `review-test-run-failed-without-bug`)
+- [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`), хороший чек-лист CL-1 (eval `review-good-checklist-no-invented-issues`), прогон тест-кейсов с Failed без бага (eval `review-test-run-failed-without-bug`), хороший прогон с багом (eval `review-test-run-checklist-with-bug-ok`)
 - [ ] Подключение: симлинки для Claude Code / Codex, zip для claude.ai (без папки `evals/`), разобраться с ChatGPT

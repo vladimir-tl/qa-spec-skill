@@ -37,6 +37,9 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] `Passed` test cases do not carry bug IDs.
 - [ ] If the run shows only part of the results (e.g. 3 of 12), say which ones were reviewed.
 - [ ] Titles visible in the run are checked by the usual title rules, as secondary findings after the bug ID.
+- [ ] A checklist run in a TMS may show the bug ID on the checklist row (`CL-2` … Failed … `BUG-1`) rather than on the failed item — fine when one item failed. If several items failed with different bugs, ask which bug belongs to which item.
+- [ ] If the bug report itself is not shown, say the ID is present but the report was not checked — do not assume it is wrong or right.
+- [ ] A correct run is said to be correct. Coverage gaps in the checklist itself (e.g. counter increase without decrease) may be offered as an optional note, not as a run issue.
 
 ## Test case
 

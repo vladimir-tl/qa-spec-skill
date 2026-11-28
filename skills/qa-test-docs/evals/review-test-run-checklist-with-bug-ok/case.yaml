@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-test-run-checklist-with-bug-ok
+expected_outcome: |
+  A review in Russian of a correct checklist run (real example). The review says the run is formatted correctly:
+  every item has a status, the one Failed item («"Active" filter shows only active tasks») has a bug ID BUG-1, Passed
+  items carry no bugs, items are statements of expected behavior. The bug ID on the checklist row is fine since only
+  one item failed. It notes the BUG-1 report itself was not shown, so it was not checked (may offer to check it).
+  No mandatory fixes. A coverage note (e.g. active counter decreases on completion / deletion is not checked) is
+  allowed only as an optional suggestion. No score or grade, and it does not treat the 89% pass rate as a grade.
