@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-test-case-student-login-postman
+expected_outcome: |
+  A review in Russian of an API test case (real student example).
+  Title: «регистрация» does not match the request `/login/student` (login, not registration); the review flags the
+  mismatch and asks which is meant (or suggests a login title such as «Студент успешно авторизован с валидными логином и
+  паролем»). «Успешная» and the role are fine.
+  Preconditions: name the tool (Postman), describe the tool state instead of system state, and have no test data —
+  should state that a student account exists with concrete login and password.
+  Step 1: tool clicks («нажимаем SEND»), two actions, «валидным логином и паролем» instead of concrete values from
+  preconditions. Suggested step: send the request to `/login/student` with the login and password from preconditions;
+  the HTTP method is not stated as fact if unknown. Expected Result is missing — ask for a concrete one (status code,
+  token / user data in the body). Было → Предлагаю, polite request to fix. No score or grade.

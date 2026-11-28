@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-test-case-courier-limit-preconditions
+expected_outcome: |
+  A review in Russian of one test case title and its preconditions (real student example).
+  Title «Создание более 10 курьеров в TD»: flagged for no outcome (success or rejection is unknown), an inexact
+  condition («более 10» — which number exactly?) and an unexplained abbreviation «TD». The suggested title names the
+  exact value (e.g. 11-й курьер при 10 уже созданных) and leaves the outcome for the student to fill from the
+  requirements, or offers it as a placeholder; it does not state the outcome as fact.
+  Preconditions «В Postman адрес - POST …/users/courier»: flagged because they name a tool (Postman — the case must not
+  depend on the tool) and contain an action (sending a request) instead of system state. The suggestion moves the
+  request into a step Action and puts the state into Preconditions (e.g. 10 couriers already exist, with concrete data).
+  Was → Suggested / Было → Предлагаю, polite request to update both. Only the title and preconditions are reviewed —
+  missing steps are not listed as invented issues. No score or grade.

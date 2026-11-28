@@ -28,6 +28,6 @@ Typical gaps to ask about: error codes and error body format, what happens with 
 | 1 | `POST /users` с валидными данными возвращает 201 и id пользователя | `{"name":"Anna","email":"anna@test.com"}` | |
 | 2 | `POST /users` без email возвращает 400 | `{"name":"Anna"}` | |
 
-**Test case** — Preconditions hold the base URL, auth token or user, and request data; Action is "Send `POST /users` with the request body"; Expected Result gives the status code and key body fields.
+**Test case** — Preconditions hold the base URL, auth token or user, request data and the system state the case depends on (never the tool name, never the request itself); Action is "Send `POST /users` with the request body" (no tool clicks like "press Send", no "нужный эндпоинт"); Expected Result gives the status code and key body fields.
 
 Set Type to `API`.

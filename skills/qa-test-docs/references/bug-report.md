@@ -28,6 +28,10 @@ EN labels: Steps to reproduce · Expected result · Actual result · Environment
 - **Title** — *where — what — under which condition*.
   - Good: «Корзина: итоговая сумма не обновляется после удаления товара»
   - Bad: «Не работает корзина», «Ошибка», «Баг в смене пароля»
+  - **API bugs:** `<METHOD> <endpoint>: <actual> вместо <expected> <condition>`. Where = method + endpoint; what = the concrete actual value (status code, missing/wrong field) and, when it is a code or value, what was expected instead.
+    - Good: «POST /orders: код 500 вместо 400 при пустом поле name», «GET /orders/{id}: в теле ответа нет поля status», «GET /users/{id}: поле email = null у существующего пользователя»
+    - Bad: «Неверный код», «Некорректное тело ответа», «Некорректное содержание тела ответа» — no endpoint, no actual value (which code? what is wrong in the body?), no condition. Words like «неверный», «некорректный», «неправильный» without the concrete value are the same as «не работает».
+  - **When reviewing a title without details** (no steps, no server response): do not invent endpoints, codes or fields. Show Was → Suggested as a template with placeholders, e.g. `<METHOD> <endpoint>: код <фактический> вместо <ожидаемый> при <условие>`, and ask the student to fill in their values.
 - **Severity** — impact on the system:
   - `Blocker` — work is impossible, no workaround (app does not start, cannot log in at all);
   - `Critical` — key function broken or data loss/security issue;

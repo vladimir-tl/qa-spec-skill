@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-test-case-api-step-tool-clicks
+expected_outcome: |
+  A review in Russian of an API test case (real student example).
+  Title «Проверка статуса INPROGRESS»: «Проверка» is a process, not an outcome; the object is vague (status of what —
+  the order?). Suggested title names the object (order in status INPROGRESS), the condition (list of available orders)
+  and leaves the outcome as a placeholder / to the requirements — not invented as fact.
+  Preconditions: names the tool (Postman) and contain an action (the request), not state.
+  Step 1: describes tool UI clicks («нажимаем SEND», «в адресе запросов введен») instead of the request; «нужный метод
+  и эндпоинт» does not say which; mixes state and action. Suggested: «Отправить `GET /orders/available`».
+  Expected Result for the step is missing and must be added (concrete status code / body content), without inventing
+  specific values as fact. Typos are not the focus. Было → Предлагаю, polite request to fix. No score or grade.

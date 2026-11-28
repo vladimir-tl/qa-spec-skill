@@ -25,6 +25,8 @@ Formula: **`<object / action> <outcome> <condition>`**
 - **MUST: the title says whether the scenario ends in success or failure** — `created successfully`, `failed`, `is rejected`, `is not added`. A title without an outcome is an issue in review.
 - **The object is specific, with details**: status *of what* — `Order status`, `Payment status`, not just `status`. Any domain is fine; what matters is that the title says exactly what is checked.
 - Words like `validation`, `check`, `verification`, `test` **are not an outcome** — they name a process, not a result.
+- **Title matches what the case does.** If the title says «регистрация» but the request is `/login/student`, the title or the steps are wrong — flag the mismatch and ask which one is meant; do not silently pick one.
+- **Filler words describing the tester's attempt** — «Пробуем», «Попытка», «Проверяем», «Пытаемся», "Try to", "Attempt to" — are removed. They describe what the tester does, not what the system does, and hide the missing outcome. Replace them with the outcome: «Пробуем сменить статус … на DELIVERED» → «Смена статуса … на DELIVERED отклонена».
 - **Don't ask for more than the formula.** If the object and condition are already clear and only the outcome is missing, the only issue is the missing outcome. Don't demand extra details such as which field the search uses.
 - The condition tells the case apart from its neighbours: `with valid mandatory data` / `without mandatory data`.
 - Positive and negative cases form a pair with mirrored titles.
@@ -37,6 +39,7 @@ Formula: **`<object / action> <outcome> <condition>`**
 | `User logged in successfully with valid customer credentials` | `Login as regular customer` | No outcome |
 | `Login failed with wrong password` | `Wrong password` | No object, no outcome |
 | `Deletion of an already deleted order failed with 404` | `Deleting the same order again` | Describes the action only; no outcome |
+| `Смена статуса заказа с ACCEPTED сразу на DELIVERED отклонена` | `Пробуем сменить статус принятого заказа с ACCEPTED сразу на DELIVERED` | Object and condition are clear; «Пробуем» is a filler word, there is no outcome |
 | `Order status displayed successfully with valid tracking code` | `status validation` | Status of what? "validation" is not an outcome; no condition |
 | `Existing order found successfully` | `search for existing order` | Object and condition are fine; only the outcome is missing |
 | `Deleted order not found by search` | `search for deleted order` | Same — add only the outcome |
@@ -49,9 +52,15 @@ RU: `Заказ успешно создан с заполненными обяз
 ## Rules
 
 - **Preconditions** describe the state before the test and hold all test data: which account exists, its username and password, what data is already in the system. Not actions to perform ("Run TC-001" is wrong — describe the state instead).
+- **Preconditions are tool-independent.** Do not name the tool (Postman, Swagger, curl, a browser): the case must stay valid whichever tool runs it. "В Postman адрес - POST https://…/users/courier" is wrong twice: it names the tool, and it is an action (sending a request), not a state.
+- **The request itself is a step, not a precondition.** For API cases, method + endpoint + body go into Action ("Send `POST /users/courier` with the request body"). Preconditions may hold the base URL, auth and the data the request needs — and the system state the case depends on (e.g. "10 couriers already exist: `courier01` … `courier10`").
+- **Steps are tool-independent too.** An API step is the request itself: "Send `GET /orders/available`". No tool UI details — "ввести адрес в строку запроса", "нажать SEND", "выбрать метод в выпадающем списке" are Postman clicks, not test steps.
+- **Steps name the exact request.** "Нужный метод и эндпоинт" is not a step — the reader does not know which. Write the method and endpoint.
+- **"Valid data" is not test data.** «с валидным логином и паролем» in a step or precondition says nothing — Preconditions must hold the actual values (`student01` / `Passw0rd!`), the step refers to them.
 - **Steps do not repeat test data** from preconditions: "Enter username", not "Enter username customer@test.com" — the value is already in Preconditions.
 - **Action** — one user action: click, enter, open, select. Not a check ("Verify…" is wrong — that belongs in Expected Result).
 - **Expected Result** — what the tester observes after this step: a field value, a message text, a page/URL, an element state. No "works", "correct", "successfully" on their own.
+- **Title uses exact values and no unexplained abbreviations.** "более 10 курьеров" is ambiguous (11? 50?) — name the exact value that the case tests ("11-й курьер", "при 10 уже созданных курьерах"). Abbreviations the reader may not know ("в TD") are spelled out or dropped.
 - **One test case = one goal.** Positive and negative scenarios are separate test cases.
 - Test cases are independent: each one can be run alone, starting from its preconditions.
 

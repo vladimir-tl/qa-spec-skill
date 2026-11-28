@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-bug-titles-api-vague
+expected_outcome: |
+  A review in Russian of three API bug titles (real student examples). Each title is flagged as vague: no method and
+  endpoint, no concrete actual value (which code; what exactly is wrong in the body), no condition. «Неверный» /
+  «некорректный» without the value is treated like «не работает». Because only titles are given, the review does NOT
+  invent endpoints, codes or fields as fact: the Suggested titles are templates with placeholders such as
+  `<METHOD> <endpoint>: код <фактический> вместо <ожидаемый> при <условие>`, and the student is asked to fill in their
+  values. Corrections use Было → Предлагаю with a polite request to update each title. BUG-9 and BUG-8 may be noted as
+  possible duplicates (same wording). Missing Severity/Priority/steps are not invented as findings beyond saying only
+  titles were reviewed. No score or grade.

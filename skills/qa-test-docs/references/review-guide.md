@@ -32,10 +32,15 @@ Order issues:
 - [ ] ID `TC-NNN`, unique; Title present.
 - [ ] **Title is complete and unambiguous** (MUST): object, outcome and condition are all present.
 - [ ] **Title signals success or failure** (MUST).
-- [ ] The object is specific (`Order status`, not `status`); `validation` / `check` / `verification` alone is not an outcome.
+- [ ] The object is specific (`Order status`, not `status`); `validation` / `check` / `verification` alone is not an outcome; filler words «Пробуем», «Попытка», «Проверяем», "Try to" are removed.
 - [ ] If only the outcome is missing, flag only that — don't ask for extra details beyond object / outcome / condition.
 - [ ] Type (if set) is one of the allowed values; Tags (if set) are from the allowed list.
 - [ ] Preconditions describe state and hold the concrete test data; they do not reference other test cases.
+- [ ] Preconditions do not name a tool (Postman, Swagger, curl) and do not contain actions (sending a request is a step).
+- [ ] Title matches what the steps actually do (e.g. not «регистрация» for a `/login` request).
+- [ ] No «валидный логин / пароль» instead of concrete values.
+- [ ] Steps contain no tool UI details («нажимаем SEND», «вводим адрес») and name the exact method + endpoint, not «нужный».
+- [ ] Title has exact values (not «более 10») and no unexplained abbreviations.
 - [ ] Steps contain no test data that should be in Preconditions.
 - [ ] Every step has an Action with exactly one action.
 - [ ] **Every step has an Expected Result**; it is observable and concrete.
@@ -47,6 +52,7 @@ Order issues:
 
 - [ ] ID `<PREFIX>-<number>`, unique, matches the checklist Comment.
 - [ ] Title follows *where — what — under which condition*; no bare «не работает» / "doesn't work".
+- [ ] API bug title names method + endpoint and the concrete actual value (code / field); no bare «неверный код», «некорректное тело ответа».
 - [ ] Severity and Priority present, values from the allowed lists, and plausible for the described impact.
 - [ ] Steps numbered, one action each, reproducible from scratch.
 - [ ] Expected and actual results both present and concrete; actual quotes exact error text.
@@ -73,10 +79,20 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Test data: «2, 50 символов» in one row | Two rows, one value each |
 | Step Expected Result empty | "Password is entered and masked" |
 | Test case title: "Deleting the same order again" | "Deletion of an already deleted order failed with 404" |
+| Title: «Пробуем сменить статус принятого заказа с ACCEPTED сразу на DELIVERED» | «Смена статуса заказа с ACCEPTED сразу на DELIVERED отклонена» (if the requirements forbid the transition) |
 | Test case title: "status validation" | "Order status displayed successfully with valid tracking code" |
 | Test case title: "Login as regular customer" | "User logged in successfully with valid customer credentials" |
 | Expected Result: "Login successful" | "Redirect to dashboard; username shown in the header" |
+| Title: «Создание более 10 курьеров в TD» | «Создание 11-го курьера <успешно / отклонено с кодом …> при 10 уже созданных курьерах» — outcome from the requirements |
+| Preconditions: «В Postman адрес - POST https://…/users/courier» | Preconditions: «В системе уже создано 10 курьеров: `courier01` … `courier10`»; step 1 Action: «Отправить `POST /users/courier` с данными 11-го курьера» |
+| Title: «Проверка статуса INPROGRESS» | «Заказ в статусе INPROGRESS <отображается / не отображается> в списке доступных заказов» — object is the order, outcome from the requirements |
+| Step: «В адресе запросов введен нужный метод и эндпоинт, нажимаем SEND» | Step: «Отправить `GET /orders/available`»; Expected Result: concrete status code and body content |
+| Title: «Успешная регистрация логина в роли Студент» with request `/login/student` | «Студент успешно авторизован с валидными логином и паролем» — or fix the request if registration was meant |
+| Preconditions: «Открыт в POSTMAN https://…/login/student» | «Существует аккаунт студента: логин `student01`, пароль `Passw0rd!`» |
+| Step: «Вводим тело запроса с валидным логином и паролем и нажимаем SEND» | «Отправить `<METHOD> /login/student` с логином и паролем из предусловий» + Expected Result (code, token in the body) |
 | Preconditions: "Run TC-001" | "User is logged in as `customer@test.com`" |
 | Bug title: «Не работает смена пароля» | «Смена пароля: ошибка „Что-то пошло не так“ при нажатии „Сменить пароль“» |
+| Bug title: «Неверный код» | «POST /orders: код 500 вместо 400 при пустом поле name» (or template `<METHOD> <endpoint>: код <фактический> вместо <ожидаемый> при <условие>` if details are unknown) |
+| Bug title: «Некорректное тело ответа» | «GET /orders/{id}: в теле ответа нет поля status» |
 | Environment: «Chrome» | `Chrome v155, MacOS Ventura 13` |
 | `Failed` with empty Comment | `Failed`, Comment: `TL-004` + bug report TL-004 |

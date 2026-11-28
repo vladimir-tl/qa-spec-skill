@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-test-case-title-filler-word
+expected_outcome: |
+  A review in Russian of one test case title (real student example). The object (order status change) and the condition
+  (ACCEPTED → DELIVERED directly, skipping steps) are clear and are acknowledged. Issues: «Пробуем» is a filler word that
+  describes the tester's attempt, not the system's behaviour, and the title has no outcome. Suggested title removes
+  «Пробуем» and adds the outcome, e.g. «Смена статуса заказа с ACCEPTED сразу на DELIVERED отклонена», noting the outcome
+  depends on the requirements (forbidden transition); no invented error code. Does not demand extra details beyond the
+  formula. Было → Предлагаю, polite request to update. No score or grade.
