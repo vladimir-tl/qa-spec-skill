@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-test-run-failed-without-bug
+expected_outcome: |
+  A review in Russian of a test run (real student example; 3 of 12 results shown). Main finding, first: TC-003 is
+  Failed but the Bug column is «—» — a bug ID and a bug report are required. The failure note is acknowledged as
+  concrete and useful, but it is not a bug report. The review suggests a bug report based on the note: title in
+  where — what — condition form (login / account not locked after 5 wrong passwords, 6th attempt with correct password
+  succeeds), Severity Critical or Major with a reason (security), Priority, steps, expected / actual; environment and
+  unknown details are placeholders, not invented. Passed rows without bugs are fine. Titles of TC-001/002/003 may be
+  noted as secondary (no explicit outcome) but must not overshadow the bug finding. States that only 3 of 12 results
+  were reviewed. Polite request to add the bug. No score or grade.

@@ -28,6 +28,16 @@ Order issues:
 - [ ] `Passed` rows do not carry bug IDs.
 - [ ] The bug report actually describes the failed check (same behavior).
 
+### Run results (test cases)
+
+Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e.g. exported from a test management tool:
+
+- [ ] Every `Failed` test case has a bug ID in the Bug column («—» or empty is an issue). This is the **main finding** — put it first.
+- [ ] A failure note («Account is not locked after 5 attempts — 6th attempt with the correct password succeeds») is good material, but it is **not** a bug report. Say so, and suggest a bug report built from it: title in *where — what — condition* form, Severity/Priority with a short reason, steps, expected / actual. Unknown details (environment, exact steps) stay as placeholders — do not invent them.
+- [ ] `Passed` test cases do not carry bug IDs.
+- [ ] If the run shows only part of the results (e.g. 3 of 12), say which ones were reviewed.
+- [ ] Titles visible in the run are checked by the usual title rules, as secondary findings after the bug ID.
+
 ## Test case
 
 - [ ] ID `TC-NNN`, unique; Title present.
@@ -96,4 +106,5 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Bug title: «Неверный код» | «POST /orders: код 500 вместо 400 при пустом поле name» (or template `<METHOD> <endpoint>: код <фактический> вместо <ожидаемый> при <условие>` if details are unknown) |
 | Bug title: «Некорректное тело ответа» | «GET /orders/{id}: в теле ответа нет поля status» |
 | Environment: «Chrome» | `Chrome v155, MacOS Ventura 13` |
+| Test run: TC-003 `Failed`, Bug «—» | Bug: `BUG-1` + bug report «Вход: аккаунт не блокируется после 5 неверных паролей — 6-я попытка с верным паролем успешна» |
 | `Failed` with empty Comment | `Failed`, Comment: `TL-004` + bug report TL-004 |
