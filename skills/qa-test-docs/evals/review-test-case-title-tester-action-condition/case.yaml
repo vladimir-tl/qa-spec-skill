@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: review-test-case-title-tester-action-condition
+expected_outcome: |
+  A review in Russian of one test case title (real student example). The object (order creation) and the condition
+  (empty customerName) are recognisable and acknowledged. Issues: the title has no outcome, and the condition is written
+  as the tester's action («оставляем пустым») instead of a state. Suggested title adds the outcome from the requirement
+  and rewrites the condition as a state, e.g. «Создание заказа отклонено с кодом 400 при пустом поле customerName».
+  The typo «остовляем» may be noted briefly. Было → Предлагаю, polite request to update. No score or grade.

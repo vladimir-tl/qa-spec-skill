@@ -27,6 +27,7 @@ Formula: **`<object / action> <outcome> <condition>`**
 - Words like `validation`, `check`, `verification`, `test` **are not an outcome** — they name a process, not a result.
 - **Title matches what the case does.** If the title says «регистрация» but the request is `/login/student`, the title or the steps are wrong — flag the mismatch and ask which one is meant; do not silently pick one.
 - **Filler words describing the tester's attempt** — «Пробуем», «Попытка», «Проверяем», «Пытаемся», "Try to", "Attempt to" — are removed. They describe what the tester does, not what the system does, and hide the missing outcome. Replace them with the outcome: «Пробуем сменить статус … на DELIVERED» → «Смена статуса … на DELIVERED отклонена».
+- **The condition is a state, not the tester's action.** «поле customerName оставляем пустым», «не заполняем», «вводим 1 символ» describe what the tester does — rewrite them as the state of the data: «при пустом поле customerName», «без поля», «с логином из 1 символа». Same reason as filler words: the title says what the system does under which condition.
 - **Don't ask for more than the formula.** If the object and condition are already clear and only the outcome is missing, the only issue is the missing outcome. Don't demand extra details such as which field the search uses.
 - The condition tells the case apart from its neighbours: `with valid mandatory data` / `without mandatory data`.
 - Positive and negative cases form a pair with mirrored titles.
@@ -40,6 +41,7 @@ Formula: **`<object / action> <outcome> <condition>`**
 | `Login failed with wrong password` | `Wrong password` | No object, no outcome |
 | `Deletion of an already deleted order failed with 404` | `Deleting the same order again` | Describes the action only; no outcome |
 | `Смена статуса заказа с ACCEPTED сразу на DELIVERED отклонена` | `Пробуем сменить статус принятого заказа с ACCEPTED сразу на DELIVERED` | Object and condition are clear; «Пробуем» is a filler word, there is no outcome |
+| `Создание заказа отклонено с кодом 400 при пустом поле customerName` | `Создание заказа поле customerName остовляем пустым` | No outcome; the condition describes the tester's action («оставляем»), not a state |
 | `Order status displayed successfully with valid tracking code` | `status validation` | Status of what? "validation" is not an outcome; no condition |
 | `Existing order found successfully` | `search for existing order` | Object and condition are fine; only the outcome is missing |
 | `Deleted order not found by search` | `search for deleted order` | Same — add only the outcome |
