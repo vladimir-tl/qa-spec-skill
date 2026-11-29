@@ -61,6 +61,7 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] **Every step has an Expected Result**; it is observable and concrete.
 - [ ] No "Verify…" as an Action.
 - [ ] One goal per test case; positive and negative separated.
+- [ ] One platform / viewport per case (desktop and mobile split); UI layout and functional flow split. «Repeat on mobile…», «on both layouts» → split the case.
 - [ ] No Priority field expected; no parameterization.
 - [ ] **Suite / set of cases:** if every case is positive (only the happy path), flag it as suspicious and suggest the obvious negative cases. A coverage note after the case findings, not an error in a case. Not an issue if the assignment asked for exactly one positive case.
 
@@ -104,6 +105,7 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Test case title: "Login as regular customer" | "User logged in successfully with valid customer credentials" |
 | Step: "Enter username and password" — Expected: "sign in button activated and can be clicked page redirects to a create order page" | 1 "Enter username" → "Username is shown in the field"; 2 "Enter password" → "Password is masked; 'Sign in' button becomes active"; 3 "Click 'Sign in'" → "Create order page opens" |
 | Suite «Login» with one case «Log in with valid credentials» | Coverage note: add «Login failed with wrong password», «Login failed for unregistered user», «'Sign in' button inactive with empty fields» (per requirements) |
+| TC «Verify that the checkout layout works on desktop and mobile» (Type: Non Functional): step 2 «Repeat on a mobile device…», step 3 «…place the order on both layouts» | Three cases: «Checkout form fields, order summary and 'Place order' button displayed on desktop (1440 px)» (UI); the same for mobile (375 px) (UI); «Order placed successfully with valid required fields» (Functional) — platform in Preconditions, steps are actions |
 | Expected Result: "Login successful" | "Redirect to dashboard; username shown in the header" |
 | Title: «Создание более 10 курьеров в TD» | «Создание 11-го курьера <успешно / отклонено с кодом …> при 10 уже созданных курьерах» — outcome from the requirements |
 | Preconditions: «В Postman адрес - POST https://…/users/courier» | Preconditions: «В системе уже создано 10 курьеров: `courier01` … `courier10`»; step 1 Action: «Отправить `POST /users/courier` с данными 11-го курьера» |
