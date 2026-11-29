@@ -51,6 +51,23 @@ npx skills add vladimir-tl/qa-spec-skill
 
 It asks which agent to install for and whether to install globally or into the current project. To update later, run the same command again. This does not work for claude.ai and ChatGPT — use the zip for them (see below).
 
+#### Claude Code plugin (recommended for Claude Code)
+
+This repository is also a Claude Code plugin marketplace. In Claude Code, run:
+
+```
+/plugin install qa-test-docs --marketplace vladimir-tl/qa-spec-skill
+```
+
+On older Claude Code versions, add the marketplace first, then install:
+
+```
+/plugin marketplace add vladimir-tl/qa-spec-skill
+/plugin install qa-test-docs@qa-spec-skill
+```
+
+To update later, run `/plugin marketplace update qa-spec-skill`.
+
 #### claude.ai (web and desktop app)
 
 1. Turn on code execution: **Settings → Capabilities → Code execution and file creation**. Skills don't work without it.
@@ -134,7 +151,7 @@ The skill should first ask you about unclear requirements (for example, which em
 
 Check which version you have: it's in `SKILL.md`, the `version:` line at the top. What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
 
-To update, remove the old version and install the new zip the same way (if you installed with npx, just run `npx skills add vladimir-tl/qa-spec-skill` again):
+To update, remove the old version and install the new zip the same way (if you installed with npx, just run `npx skills add vladimir-tl/qa-spec-skill` again; if you installed the Claude Code plugin, run `/plugin marketplace update qa-spec-skill`):
 
 - **claude.ai / ChatGPT** — delete the skill from the Skills list, then upload the new zip.
 - **Claude Code / Codex** — delete the `qa-test-docs` folder, then unpack the new zip.
@@ -147,6 +164,6 @@ If the skill gives a wrong or strange answer, [open an issue](https://github.com
 
 - Rules and decisions: [SPEC.md](SPEC.md). Skill: `skills/qa-test-docs/`. Test prompts: `evals/` — kept outside the skill folder so `npx skills add` does not install them. The repo root is a Claude Code plugin (`.claude-plugin/plugin.json`), so run them with `claude plugin eval .` from the repo root.
 - Release:
-  1. Bump `metadata.version` in `skills/qa-test-docs/SKILL.md` and `version` in `.claude-plugin/plugin.json`, and add a section to `CHANGELOG.md`.
+  1. Bump `metadata.version` in `skills/qa-test-docs/SKILL.md` and `version` in `.claude-plugin/plugin.json` (the marketplace in `.claude-plugin/marketplace.json` takes the version from there), and add a section to `CHANGELOG.md`.
   2. `./scripts/build-zip.sh` → `dist/qa-test-docs-<version>.zip`.
   3. `git tag v<version> && git push --tags`, then create a GitHub Release for the tag and attach the zip.

@@ -1,5 +1,9 @@
 {
   "name": "qa-test-docs",
   "version": "1.1.0",
-  "description": "Writes and reviews checklists, test cases and bug reports for QA students."
+  "description": "Writes and reviews checklists, test cases and bug reports for QA students.",
+  "author": {
+    "name": "vladimir-tl"
+  },
+  "license": "MIT"
 }

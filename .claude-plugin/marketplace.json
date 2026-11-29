@@ -1,0 +1,14 @@
+{
+  "name": "qa-spec-skill",
+  "owner": {
+    "name": "vladimir-tl"
+  },
+  "description": "QA Test Docs: a skill for writing and reviewing checklists, test cases and bug reports.",
+  "plugins": [
+    {
+      "name": "qa-test-docs",
+      "source": "./",
+      "description": "Writes and reviews checklists, test cases and bug reports for QA students."
+    }
+  ]
+}
