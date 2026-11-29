@@ -74,7 +74,8 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] Expected and actual results both present and concrete; actual quotes exact error text.
 - [ ] Environment: UI bug — browser + version and OS + version; API bug — the stand (base URL), not browser / OS / Postman.
 - [ ] One problem per report (a list of many elements + a different issue like section order → split).
-- [ ] Steps are actions, not a list of elements; Actual / Expected values are tied to elements; design bugs link the Figma frame.
+- [ ] Actual result is an observed fact, not a restated requirement («At least 16 px»); items with no observed deviation are not bugs.
+- [ ] Steps are actions, not a list of elements or requirements; Actual / Expected values are tied to elements; design bugs link the Figma frame.
 - [ ] Missing preconditions or attachments are **not** issues.
 
 ## Coverage (only with requirements)
@@ -120,6 +121,8 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Bug steps: list of elements («Brand name», «Total», «Button label»…) | «1 Open the Checkout page 2 Scroll to Order summary»; element values → Expected / Actual |
 | Actual: «Font on Desktop = 28 Medium» ×4 | «"Order summary" heading: 22 Medium» — one line per element |
 | Environment: «Version 157.0.8103.79 (Official Build) (arm64)» | `Chrome 157.0.8103.79, macOS <version>, window 1440 px` |
+| Bug title: "Star Icon on Figma not appearing on actual site" | "Header: black bucket icon shown beside «Nordic Shop» instead of blue star icon (Figma)" |
+| Actual: «At least = 16 px», «At least = 4.5:1», «Tabs only and keyboard» | The measured value («Body text is 14 px») — or remove the item if there is no deviation; each real deviation is its own bug |
 | API bug environment: «Windows 11 Home 26H2, Brave v 1.100.58» | `Стенд: https://backend.tallinn-learning.ee` |
 | Test run: TC-003 `Failed`, Bug «—» | Bug: `BUG-1` + bug report «Вход: аккаунт не блокируется после 5 неверных паролей — 6-я попытка с верным паролем успешна» |
 | `Failed` with empty Comment | `Failed`, Comment: `TL-004` + bug report TL-004 |

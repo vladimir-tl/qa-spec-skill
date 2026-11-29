@@ -43,7 +43,8 @@ EN labels: Steps to reproduce · Expected result · Actual result · Environment
 - **Priority** — how soon to fix: `High` / `Medium` / `Low`. Severity and priority are independent (a typo in the company name on the main page: `Trivial` severity, `High` priority).
 - **Steps to reproduce** — numbered, one action per step, enough for someone else to reproduce from scratch.
   - **Action first, then data.** A step reads as an instruction: «Отправить `POST /orders` с телом:» followed by the body. A body (JSON) on its own as step 1 with the request written after it is the wrong order — the reader sees data before knowing what to do with it.
-  - **Steps are actions.** A list of page elements («Brand name "Nordic Shop"», «"Checkout" in header», «Total») is not steps — it is what to look at. Steps: «Open the Checkout page», «Scroll to Order summary». The elements and their values go to Expected / Actual.
+  - **Steps are actions.** Requirements copied into steps («Text contrast ratio must be at least», «Users must be able to complete checkout using only a keyboard») are not steps either.
+  - **Steps are actions (list of elements).** A list of page elements («Brand name "Nordic Shop"», «"Checkout" in header», «Total») is not steps — it is what to look at. Steps: «Open the Checkout page», «Scroll to Order summary». The elements and their values go to Expected / Actual.
   - **No tool UI.** Same as in test cases: «Во вкладке Authorization выбрать Bearer Token», «Во вкладке Body…», «Нажать Send» are Postman clicks. One step = one request: «Отправить `PUT /orders/<id>/status` с токеном из шага 1 и телом `{"status": "DELIVERED"}`».
   - **No checking steps.** «Проверить код ответа…» is not a reproduction step — what is observed goes into Expected / Actual result.
   - **Concrete data and state, not «любой».** «Выбрать любой заказ с Id» cannot be reproduced and hides the state the bug depends on: give the order and its status (e.g. «заказ `<id>` в статусе ACCEPTED — доставка ещё не начата»), or a step that creates it.
@@ -56,6 +57,7 @@ EN labels: Steps to reproduce · Expected result · Actual result · Environment
     ```
 - **Expected result** — what should happen (from requirements). Concrete.
 - **Actual result** — what actually happens. Quote exact error texts.
+  - **Actual is an observed fact, not a requirement.** «At least = 16 px», «At least = 4.5:1», «Tabs only and keyboard» restate the requirement — they do not say what was measured or seen. Write the observation: «Body text is 14 px», «Contrast of grey hint text is 3.1:1», «Pay button cannot be reached with Tab». If nothing deviates from the requirement, it is not a bug — remove it from the report.
   - **Each value is tied to its element.** «Font on Desktop = 28 Medium» ×4 without saying which element is unreadable. Write «"Order summary" heading: 22 Medium».
   - **Design bugs:** Expected gives the value from the design and a link to the Figma frame; Actual gives the measured value for the same element.
 - **Environment** — depends on what is tested:

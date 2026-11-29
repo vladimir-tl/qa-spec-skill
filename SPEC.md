@@ -106,12 +106,13 @@ Priority: High
 - **Priority** (срочность исправления): `High` / `Medium` / `Low`.
 - **Шаги воспроизведения:** пронумерованы, одно действие на шаг.
   - **Сначала действие, потом данные:** «Отправить `POST /orders` с телом:» и дальше JSON. Плохо (реальная работа, BUG-7): шаг 1 начинается с JSON, а запрос написан после него.
-  - **Шаги — это действия,** а не список элементов страницы. Плохо (BUG-3): «1. Brand name "Nordic Shop" 2. "Checkout" in header … 7. Button label».
+  - **Шаги — это действия,** а не список элементов страницы и не скопированные требования (BUG-1: «Text contrast ratio must be at least»). Плохо (BUG-3): «1. Brand name "Nordic Shop" 2. "Checkout" in header … 7. Button label».
   - **Без кликов инструмента** («вкладка Authorization», «вкладка Body», «Нажать Send»): один шаг — один запрос.
   - **Без шагов «Проверить…»:** наблюдаемое — в ожидаемый / фактический результат.
   - **Не «любой заказ»:** конкретные данные и состояние, от которого зависит баг (заказ в статусе ACCEPTED). Плохо (реальная работа, BUG-2): «{id} - выбрать любой заказ с Id», клики по вкладкам Postman, «5. Проверить код ответа и наличие токена в теле ответа».
   - **Не «свой токен»:** другой человек не сможет воспроизвести. Шаг авторизации с конкретными данными или указание роли / токена.
 - **Ожидаемый и фактический результат:** оба обязательны, конкретные (текст ошибки, что отображается).
+  - **Фактический результат — наблюдение, а не требование.** Плохо (реальная работа, BUG-1): «At least = 16 px», «At least = 4.5:1», «Tabs only and keyboard» — это пересказ требований. Нужно измеренное значение; если отклонения нет — это не баг.
   - Каждое значение привязано к элементу. Плохо (BUG-3): «Font on Desktop = 28 Medium» ×4 — непонятно, чей шрифт.
   - Баги по макету: в ожидаемом — значение из макета и ссылка на фрейм Figma.
 - **Один баг-репорт — одна проблема.** Плохо (BUG-3): размеры шрифтов 8 элементов + порядок секций по Figma в одном репорте.
@@ -188,12 +189,12 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (25 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
+- [x] Заготовка evals — `skills/qa-test-docs/evals/` (26 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла
 - [ ] Evals: прогнать вручную те же промпты в claude.ai и ChatGPT, сравнить ответы с `case.yaml`
 - [ ] Поправить скилл по результатам evals
 - [ ] Проверить решения, которые я добавил сам: раздел «Что хорошо» в ревью, описания Severity, «парные проверки», таблица типовых ошибок
-- [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`), хороший чек-лист CL-1 (eval `review-good-checklist-no-invented-issues`), прогон тест-кейсов с Failed без бага (eval `review-test-run-failed-without-bug`), хороший прогон с багом (eval `review-test-run-checklist-with-bug-ok`), баг-репорт с JSON до действия (eval `review-bug-report-api-step-order`), баг-репорт с кликами Postman и «любым заказом» (eval `review-bug-report-postman-steps-any-order`), UI-баг по макету с несколькими проблемами (eval `review-bug-report-ui-font-multiple-issues`)
+- [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`), хороший чек-лист CL-1 (eval `review-good-checklist-no-invented-issues`), прогон тест-кейсов с Failed без бага (eval `review-test-run-failed-without-bug`), хороший прогон с багом (eval `review-test-run-checklist-with-bug-ok`), баг-репорт с JSON до действия (eval `review-bug-report-api-step-order`), баг-репорт с кликами Postman и «любым заказом» (eval `review-bug-report-postman-steps-any-order`), UI-баг по макету с несколькими проблемами (eval `review-bug-report-ui-font-multiple-issues`), баг с требованиями вместо фактов (eval `review-bug-report-requirements-as-actual`)
 - [ ] Подключение: симлинки для Claude Code / Codex, zip для claude.ai (без папки `evals/`), разобраться с ChatGPT

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-bug-report-requirements-as-actual
+expected_outcome: |
+  A review in English of a UI bug report (real student example). Main findings: the report mixes the icon bug with
+  three unrelated items (font size, contrast, keyboard checkout) — one report = one problem. Those three items in
+  Actual result («At least = 16 px», «At least = 4.5:1», «Tabs only and keyboard») restate requirements rather than
+  observed facts — ask what was measured / seen; if there is no deviation they are not bugs, otherwise each is a
+  separate report. Steps are a list of elements / requirements, not actions — suggest «Open the Checkout page, look at
+  the header». The icon bug itself is valid: suggest a title with place + actual vs expected (black bucket icon beside
+  «Nordic Shop» instead of blue star), Expected with Figma link / exact colour (not invented). Environment lacks browser
+  name and OS. Severity Trivial is acceptable for the icon. Was → Suggested, polite request. No score or grade.
