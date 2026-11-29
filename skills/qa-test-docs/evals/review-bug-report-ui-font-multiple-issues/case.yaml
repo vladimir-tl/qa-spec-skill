@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-bug-report-ui-font-multiple-issues
+expected_outcome: |
+  A review in English of a UI bug report against a Figma design (real student example; the report is cut after
+  Actual result). Findings: the title names a topic, not a defect — suggest element + actual vs expected (Figma) value,
+  with placeholders for unknown values. Several problems in one report: fonts of many elements plus a different issue
+  (item 9, section order per Figma) — split; section order is a separate bug. Steps are a list of elements, not
+  actions — suggest «Open the Checkout page…», move elements and values to Expected / Actual. Actual result values are
+  not tied to elements (4 values for 8 elements) — one line per element. Expected should give Figma values and a link
+  to the frame (it is not shown — say so, do not invent). Environment has a build number without browser name and OS;
+  suggest browser + version, OS + version and window width. Severity Minor is not flagged. Was → Suggested, polite
+  request. No score or grade.

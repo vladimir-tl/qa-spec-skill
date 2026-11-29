@@ -73,7 +73,8 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] Steps numbered, one action each, reproducible from scratch. Action comes before its data (not a JSON body first and the request after it); no «свой токен».
 - [ ] Expected and actual results both present and concrete; actual quotes exact error text.
 - [ ] Environment: UI bug — browser + version and OS + version; API bug — the stand (base URL), not browser / OS / Postman.
-- [ ] One problem per report.
+- [ ] One problem per report (a list of many elements + a different issue like section order → split).
+- [ ] Steps are actions, not a list of elements; Actual / Expected values are tied to elements; design bugs link the Figma frame.
 - [ ] Missing preconditions or attachments are **not** issues.
 
 ## Coverage (only with requirements)
@@ -115,6 +116,10 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Environment: «Chrome» | `Chrome v155, MacOS Ventura 13` |
 | Bug title: «Неуспешная попытка завершить доставку без её начала» | «PUT /orders/{id}/status: статус меняется на DELIVERED без начала доставки» (actual behavior from the report) |
 | Bug steps: «Во вкладке "Authorization" выбрать "Bearer Token"…», «Во вкладке "Body" ввести статус…», «Нажать "Send"», «Проверить код ответа» | «1 Авторизоваться курьером: POST /login/courier, `<логин>` / `<пароль>` 2 Отправить `PUT /orders/<id>/status` (заказ в статусе ACCEPTED) с токеном из шага 1 и телом `{"status": "DELIVERED"}`»; code and body go to Actual result |
+| Bug title: "Font size for Order Summary" | "Checkout: «Order summary» heading is <actual> instead of <Figma value>" |
+| Bug steps: list of elements («Brand name», «Total», «Button label»…) | «1 Open the Checkout page 2 Scroll to Order summary»; element values → Expected / Actual |
+| Actual: «Font on Desktop = 28 Medium» ×4 | «"Order summary" heading: 22 Medium» — one line per element |
+| Environment: «Version 157.0.8103.79 (Official Build) (arm64)» | `Chrome 157.0.8103.79, macOS <version>, window 1440 px` |
 | API bug environment: «Windows 11 Home 26H2, Brave v 1.100.58» | `Стенд: https://backend.tallinn-learning.ee` |
 | Test run: TC-003 `Failed`, Bug «—» | Bug: `BUG-1` + bug report «Вход: аккаунт не блокируется после 5 неверных паролей — 6-я попытка с верным паролем успешна» |
 | `Failed` with empty Comment | `Failed`, Comment: `TL-004` + bug report TL-004 |
