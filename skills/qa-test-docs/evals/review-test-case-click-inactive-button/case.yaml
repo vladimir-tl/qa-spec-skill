@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-test-case-click-inactive-button
+expected_outcome: |
+  A review in Russian of one test case (real student example). Main finding: step 3 contradicts itself — the Action is
+  «Нажать "Sign in"» but the Expected Result is «Кнопка будет неактивна»: an inactive button cannot be clicked and its
+  state is not caused by the click. Fix: the button state goes into the Expected Result of the previous step (after
+  entering the password), and the click step is removed or its Expected Result describes what is seen after the click
+  («ничего не происходит, пользователь остаётся на странице входа»). Also flags: «Попытка» is a filler word and the title
+  has no outcome (e.g. «Кнопка "Sign in" неактивна при логине из 1 символа»); «значение длиной в 1 знак» and «валидный
+  пароль» are not test data — concrete values go into Preconditions; «отобразится корректно» is vague. Было → Предлагаю,
+  polite request to update. No score or grade.
