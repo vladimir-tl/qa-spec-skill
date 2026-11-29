@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-bug-report-api-step-order
+expected_outcome: |
+  A review in Russian of an API bug report (real student example; only the part up to the steps is shown).
+  Main finding: step 1 has the wrong order — the JSON body comes first and the action (send POST /orders) after it;
+  the action should come first, followed by its body. «Используя свой токен» is not reproducible — suggest an auth step
+  with concrete data or a role. Suggested steps: 1 authorize (concrete data / placeholder), 2 send POST /orders with the
+  token and body. Secondary: the title lacks method + endpoint and the expected result («вместо …»); suggested title
+  like «POST /orders: заказ создаётся вместо <ожидаемый код> при customerPhone длиной 13 символов» with the expected
+  code as a placeholder, not invented. Expected / actual results are not shown — the review says they were not seen
+  (or asks for them) rather than inventing issues. Severity Major / Priority High are not flagged. Было → Предлагаю,
+  polite request to fix. No score or grade.

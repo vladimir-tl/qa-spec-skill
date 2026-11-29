@@ -68,7 +68,7 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] Title follows *where — what — under which condition*; no bare «не работает» / "doesn't work".
 - [ ] API bug title names method + endpoint and the concrete actual value (code / field); no bare «неверный код», «некорректное тело ответа».
 - [ ] Severity and Priority present, values from the allowed lists, and plausible for the described impact.
-- [ ] Steps numbered, one action each, reproducible from scratch.
+- [ ] Steps numbered, one action each, reproducible from scratch. Action comes before its data (not a JSON body first and the request after it); no «свой токен».
 - [ ] Expected and actual results both present and concrete; actual quotes exact error text.
 - [ ] Environment has browser + version and OS + version.
 - [ ] One problem per report.
@@ -108,6 +108,8 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Bug title: «Не работает смена пароля» | «Смена пароля: ошибка „Что-то пошло не так“ при нажатии „Сменить пароль“» |
 | Bug title: «Неверный код» | «POST /orders: код 500 вместо 400 при пустом поле name» (or template `<METHOD> <endpoint>: код <фактический> вместо <ожидаемый> при <условие>` if details are unknown) |
 | Bug title: «Некорректное тело ответа» | «GET /orders/{id}: в теле ответа нет поля status» |
+| Bug step: «1. { …JSON… } Используя свой токен отправить POST …/orders» | «1 Авторизоваться как `student01` / `Passw0rd!` 2 Отправить `POST /orders` с токеном из шага 1 и телом: { … }» |
+| Bug title: «Заказ создаётся с номером телефона длиной в 13 символов.» | «POST /orders: заказ создаётся (<код>) вместо <ожидаемый код> при customerPhone длиной 13 символов» |
 | Environment: «Chrome» | `Chrome v155, MacOS Ventura 13` |
 | Test run: TC-003 `Failed`, Bug «—» | Bug: `BUG-1` + bug report «Вход: аккаунт не блокируется после 5 неверных паролей — 6-я попытка с верным паролем успешна» |
 | `Failed` with empty Comment | `Failed`, Comment: `TL-004` + bug report TL-004 |

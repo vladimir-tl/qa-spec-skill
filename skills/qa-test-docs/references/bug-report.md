@@ -40,6 +40,14 @@ EN labels: Steps to reproduce · Expected result · Actual result · Environment
   - `Trivial` — cosmetic: typo, alignment.
 - **Priority** — how soon to fix: `High` / `Medium` / `Low`. Severity and priority are independent (a typo in the company name on the main page: `Trivial` severity, `High` priority).
 - **Steps to reproduce** — numbered, one action per step, enough for someone else to reproduce from scratch.
+  - **Action first, then data.** A step reads as an instruction: «Отправить `POST /orders` с телом:» followed by the body. A body (JSON) on its own as step 1 with the request written after it is the wrong order — the reader sees data before knowing what to do with it.
+  - **Auth is a step or concrete data, not «свой токен».** «Используя свой токен» cannot be reproduced by someone else: write how to get the token (e.g. step «Авторизоваться как `student01` / `Passw0rd!`») or which token / role to use.
+  - API example:
+    ```
+    1 Авторизоваться: POST /login/student, логин `student01`, пароль `Passw0rd!`
+    2 Отправить POST /orders с токеном из шага 1 и телом:
+      { "status": "OPEN", "customerName": "Falafei", "customerPhone": "+372544555487", "comment": "Hi" }
+    ```
 - **Expected result** — what should happen (from requirements). Concrete.
 - **Actual result** — what actually happens. Quote exact error texts.
 - **Environment** — browser with version and OS with version.
