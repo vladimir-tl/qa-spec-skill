@@ -54,6 +54,7 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] Title matches what the steps actually do (e.g. not «регистрация» for a `/login` request).
 - [ ] No «валидный логин / пароль» instead of concrete values.
 - [ ] Steps contain no tool UI details («нажимаем SEND», «вводим адрес») and name the exact method + endpoint, not «нужный».
+- [ ] No measuring tool in steps («С помощью Inspect проверить контрастность») — the step is an action, the threshold goes into Expected Result.
 - [ ] Title has exact values (not «более 10») and no unexplained abbreviations.
 - [ ] Steps contain no test data that should be in Preconditions.
 - [ ] Every step has an Action with exactly one action («Enter username and password» → two steps).
@@ -108,6 +109,7 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Suite «Login» with one case «Log in with valid credentials» | Coverage note: add «Login failed with wrong password», «Login failed for unregistered user», «'Sign in' button inactive with empty fields» (per requirements) |
 | TC «Verify that the checkout layout works on desktop and mobile» (Type: Non Functional): step 2 «Repeat on a mobile device…», step 3 «…place the order on both layouts» | Three cases: «Checkout form fields, order summary and 'Place order' button displayed on desktop (1440 px)» (UI); the same for mobile (375 px) (UI); «Order placed successfully with valid required fields» (Functional) — platform in Preconditions, steps are actions |
 | TC «Попытка входа с логином длиной в 1 знак»: шаг 3 «Нажать 'Sign in'» → «Кнопка будет неактивна» | «Кнопка 'Sign in' неактивна при логине из 1 символа»; Preconditions: логин `a`, пароль `Passw0rd!`; шаг 1 «Ввести логин» → «В поле Login отображается `a`»; шаг 2 «Ввести пароль» → «Пароль скрыт точками; кнопка 'Sign in' неактивна». Шаг 3 с кликом убрать (или «Ничего не происходит, пользователь остаётся на странице входа») |
+| TC-068 «Контрастность текста в окне для ввода кода заказа» (Type: Functional): шаг 1 «С помощью Inspect проверить контрастность "Enter the tracking code"» → «Контрастность будет 4.5:1»; шаг 2 «С помощью Inspect проверить контрастность "track"» — без Expected Result | «Контраст текста в окне ввода кода заказа соответствует WCAG AA» (Type: Usability); Preconditions: открыта главная страница; шаг 1 «Открыть окно ввода кода заказа» → «Контраст текста-подсказки 'Enter the tracking code' к фону поля ≥ 4.5:1; контраст текста кнопки 'track' к фону кнопки ≥ 4.5:1». Инструмент не указывать; авторизация в Preconditions — только если окно без неё недоступно |
 | Expected Result: "Login successful" | "Redirect to dashboard; username shown in the header" |
 | Title: «Создание более 10 курьеров в TD» | «Создание 11-го курьера <успешно / отклонено с кодом …> при 10 уже созданных курьерах» — outcome from the requirements |
 | Preconditions: «В Postman адрес - POST https://…/users/courier» | Preconditions: «В системе уже создано 10 курьеров: `courier01` … `courier10`»; step 1 Action: «Отправить `POST /users/courier` с данными 11-го курьера» |
