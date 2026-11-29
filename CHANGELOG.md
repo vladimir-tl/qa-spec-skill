@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to the `qa-test-docs` skill. The version lives in `skills/qa-test-docs/SKILL.md` (`metadata.version`).
+
+Versioning:
+- **Patch** (1.0.**1**) — wording fixes, clearer examples, no change in what the skill checks.
+- **Minor** (1.**1**.0) — a new rule or check, a new supported input.
+- **Major** (**2**.0.0) — changed templates or field names, so old outputs no longer match.
+
+## [1.0.0] — 2026-11-29
+
+First release.
+
+- Create and Review modes for checklists, test cases and bug reports.
+- Inputs: text requirements, user stories, API specs (OpenAPI / Postman).
+- Replies in the student's language (Russian or English), ignoring the language of whoever forwards the work.
+- Checklist run results: every Failed row needs a bug ID.
+- Test cases: split "and" actions, no skipped steps, flag suites with only positive cases; split desktop/mobile and UI layout vs functional flow; Expected Result must not contradict its Action; UI checks do not name the measuring tool.
+- Bug reports: environment rules for UI vs API bugs, specific titles, steps are actions.

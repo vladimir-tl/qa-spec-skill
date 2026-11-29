@@ -1,6 +1,8 @@
 ---
 name: qa-test-docs
 description: Helps QA students create and review test documentation — checklists, test cases and bug reports — from text requirements, user stories or API specs (OpenAPI/Postman). Use when asked to write a checklist, test cases or a bug report, or to check, review or improve existing ones, including checklist run results (Passed/Failed with bug IDs). Triggers in Russian too — «чек-лист», «тест-кейсы», «баг-репорт», «проверь мои кейсы», «оформи баг».
+metadata:
+  version: "1.0.0"
 ---
 
 # QA Test Docs
