@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-test-case-title-two-transitions
+expected_outcome: |
+  A review in Russian of one test case title (real student example TC-016). The object (order status change) and the
+  starting status (OPEN, skipping steps) are clear. Issues: the title holds two transitions (OPEN → INPROGRESS and
+  OPEN → DELIVERED), so it is two checks and must be split into two cases; «Пробуем» is a filler word; there is no outcome.
+  Suggested titles, one per transition, e.g. «Смена статуса заказа с OPEN сразу на INPROGRESS отклонена» and
+  «Смена статуса заказа с OPEN сразу на DELIVERED отклонена», with the outcome tied to the requirements; no invented
+  error code. Было → Предлагаю, polite request to update. No score or grade.

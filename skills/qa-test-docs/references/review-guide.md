@@ -47,6 +47,7 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] **Title is complete and unambiguous** (MUST): object, outcome and condition are all present.
 - [ ] **Title signals success or failure** (MUST).
 - [ ] The object is specific (`Order status`, not `status`); `validation` / `check` / `verification` alone is not an outcome; filler words «Пробуем», «Попытка», «Проверяем», "Try to" are removed.
+- [ ] One title = one transition / one value: two target statuses or values in one title («на INPROGRESS, DELIVERED») → split into separate cases.
 - [ ] If only the outcome is missing, flag only that — don't ask for extra details beyond object / outcome / condition.
 - [ ] Type (if set) is one of the allowed values; Tags (if set) are from the allowed list.
 - [ ] Preconditions describe state and hold the concrete test data; they do not reference other test cases.
@@ -103,6 +104,7 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Step Expected Result empty | "Password is entered and masked" |
 | Test case title: "Deleting the same order again" | "Deletion of an already deleted order failed with 404" |
 | Title: «Пробуем сменить статус принятого заказа с ACCEPTED сразу на DELIVERED» | «Смена статуса заказа с ACCEPTED сразу на DELIVERED отклонена» (if the requirements forbid the transition) |
+| Title: «Пробуем сменить статус заказа с OPEN сразу на INPROGRESS, DELIVERED» | Two cases: «Смена статуса заказа с OPEN сразу на INPROGRESS отклонена», «Смена статуса заказа с OPEN сразу на DELIVERED отклонена» (if the requirements forbid skipping statuses) |
 | Test case title: "status validation" | "Order status displayed successfully with valid tracking code" |
 | Test case title: "Login as regular customer" | "User logged in successfully with valid customer credentials" |
 | Step: "Enter username and password" — Expected: "sign in button activated and can be clicked page redirects to a create order page" | 1 "Enter username" → "Username is shown in the field"; 2 "Enter password" → "Password is masked; 'Sign in' button becomes active"; 3 "Click 'Sign in'" → "Create order page opens" |

@@ -15,5 +15,5 @@ First release.
 - Inputs: text requirements, user stories, API specs (OpenAPI / Postman).
 - Replies in the student's language (Russian or English), ignoring the language of whoever forwards the work.
 - Checklist run results: every Failed row needs a bug ID.
-- Test cases: split "and" actions, no skipped steps, flag suites with only positive cases; split desktop/mobile and UI layout vs functional flow; Expected Result must not contradict its Action; UI checks do not name the measuring tool.
+- Test cases: split "and" actions, no skipped steps, flag suites with only positive cases; split desktop/mobile and UI layout vs functional flow; Expected Result must not contradict its Action; UI checks do not name the measuring tool; one title = one transition / one value.
 - Bug reports: environment rules for UI vs API bugs, specific titles, steps are actions.
