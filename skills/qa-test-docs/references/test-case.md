@@ -59,9 +59,12 @@ RU: `Заказ успешно создан с заполненными обяз
 - **"Valid data" is not test data.** «с валидным логином и паролем» in a step or precondition says nothing — Preconditions must hold the actual values (`student01` / `Passw0rd!`), the step refers to them.
 - **Steps do not repeat test data** from preconditions: "Enter username", not "Enter username customer@test.com" — the value is already in Preconditions.
 - **Action** — one user action: click, enter, open, select. Not a check ("Verify…" is wrong — that belongs in Expected Result).
+- **"and" in an Action usually means two steps.** «Enter username and password» is two actions → two steps, each with its own Expected Result.
+- **No missing actions.** If an Expected Result describes something that only happens after another action (a redirect after clicking 'Sign in'), that action is missing — add it as its own step. The Expected Result of a step describes only what *this* step's action causes.
 - **Expected Result** — what the tester observes after this step: a field value, a message text, a page/URL, an element state. No "works", "correct", "successfully" on their own.
 - **Title uses exact values and no unexplained abbreviations.** "более 10 курьеров" is ambiguous (11? 50?) — name the exact value that the case tests ("11-й курьер", "при 10 уже созданных курьерах"). Abbreviations the reader may not know ("в TD") are spelled out or dropped.
 - **One test case = one goal.** Positive and negative scenarios are separate test cases.
+- **A suite with only positive cases is suspicious.** A login suite that has just «Log in with valid credentials» tests only the happy path. In review, note it and suggest the negative cases the feature obviously needs (wrong password, unregistered user, empty fields) — as a coverage note, not as an error in the case itself. If the assignment explicitly asked for one positive case, it is fine.
 - Test cases are independent: each one can be run alone, starting from its preconditions.
 
 ## Example

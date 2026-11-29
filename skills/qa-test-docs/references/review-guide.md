@@ -56,11 +56,13 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] Steps contain no tool UI details («нажимаем SEND», «вводим адрес») and name the exact method + endpoint, not «нужный».
 - [ ] Title has exact values (not «более 10») and no unexplained abbreviations.
 - [ ] Steps contain no test data that should be in Preconditions.
-- [ ] Every step has an Action with exactly one action.
+- [ ] Every step has an Action with exactly one action («Enter username and password» → two steps).
+- [ ] No action is skipped: an Expected Result does not describe what happens after an action that is not in the steps (redirect without a 'Sign in' click step).
 - [ ] **Every step has an Expected Result**; it is observable and concrete.
 - [ ] No "Verify…" as an Action.
 - [ ] One goal per test case; positive and negative separated.
 - [ ] No Priority field expected; no parameterization.
+- [ ] **Suite / set of cases:** if every case is positive (only the happy path), flag it as suspicious and suggest the obvious negative cases. A coverage note after the case findings, not an error in a case. Not an issue if the assignment asked for exactly one positive case.
 
 ## Bug report
 
@@ -100,6 +102,8 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Title: «Пробуем сменить статус принятого заказа с ACCEPTED сразу на DELIVERED» | «Смена статуса заказа с ACCEPTED сразу на DELIVERED отклонена» (if the requirements forbid the transition) |
 | Test case title: "status validation" | "Order status displayed successfully with valid tracking code" |
 | Test case title: "Login as regular customer" | "User logged in successfully with valid customer credentials" |
+| Step: "Enter username and password" — Expected: "sign in button activated and can be clicked page redirects to a create order page" | 1 "Enter username" → "Username is shown in the field"; 2 "Enter password" → "Password is masked; 'Sign in' button becomes active"; 3 "Click 'Sign in'" → "Create order page opens" |
+| Suite «Login» with one case «Log in with valid credentials» | Coverage note: add «Login failed with wrong password», «Login failed for unregistered user», «'Sign in' button inactive with empty fields» (per requirements) |
 | Expected Result: "Login successful" | "Redirect to dashboard; username shown in the header" |
 | Title: «Создание более 10 курьеров в TD» | «Создание 11-го курьера <успешно / отклонено с кодом …> при 10 уже созданных курьерах» — outcome from the requirements |
 | Preconditions: «В Postman адрес - POST https://…/users/courier» | Preconditions: «В системе уже создано 10 курьеров: `courier01` … `courier10`»; step 1 Action: «Отправить `POST /users/courier` с данными 11-го курьера» |
