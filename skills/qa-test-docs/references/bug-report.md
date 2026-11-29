@@ -50,7 +50,9 @@ EN labels: Steps to reproduce · Expected result · Actual result · Environment
     ```
 - **Expected result** — what should happen (from requirements). Concrete.
 - **Actual result** — what actually happens. Quote exact error texts.
-- **Environment** — browser with version and OS with version.
+- **Environment** — depends on what is tested:
+  - **UI bug:** browser with version and OS with version (`Chrome v155, MacOS Ventura 13`).
+  - **API bug:** the stand (server) the request was sent to — `Стенд: https://backend.tallinn-learning.ee` (plus API version if known). Browser and OS do not affect an API response; «Windows 11, Brave v1.100» in an API bug is replaced with the stand. The tool (Postman) is not environment either.
 - Preconditions and attachments are not part of this template — their absence is not an issue.
 - **One bug report = one problem.**
 

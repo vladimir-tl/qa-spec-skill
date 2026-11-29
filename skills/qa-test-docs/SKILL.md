@@ -36,7 +36,7 @@ If the assignment text itself prescribes a format (columns, fields), follow the 
 
 1. **Read the requirements.** Split them into small, testable statements.
 2. **Find gaps and ask first.** Before writing anything, list what is missing or ambiguous: limits and lengths, allowed characters, error messages, what happens on invalid input, roles and permissions, states, empty values. Ask these as a short numbered list (at most ~7, most important first). For each question add a few words on why it matters for testing — this teaches requirements analysis. Do not write the artifact until the student answers. If there are no real gaps, say so and go on.
-   - Bug report: instead of requirement gaps, ask for missing facts — exact steps, actual result (text of the error), environment (browser + version, OS + version).
+   - Bug report: instead of requirement gaps, ask for missing facts — exact steps, actual result (text of the error), environment (UI: browser + version, OS + version; API: the stand / base URL).
 3. **Design the checks** with the techniques from `references/test-design.md` (and `references/api-testing.md` for APIs). Always include negative checks.
 4. **Write the artifact** exactly in the format from its reference file.
 5. **Explain briefly** under the artifact, in a section titled "Why it looks like this" / «Почему так»:

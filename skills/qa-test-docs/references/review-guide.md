@@ -70,7 +70,7 @@ Same rules for a test run table (ID | Title | Type | Result | Executed | Bug), e
 - [ ] Severity and Priority present, values from the allowed lists, and plausible for the described impact.
 - [ ] Steps numbered, one action each, reproducible from scratch. Action comes before its data (not a JSON body first and the request after it); no «свой токен».
 - [ ] Expected and actual results both present and concrete; actual quotes exact error text.
-- [ ] Environment has browser + version and OS + version.
+- [ ] Environment: UI bug — browser + version and OS + version; API bug — the stand (base URL), not browser / OS / Postman.
 - [ ] One problem per report.
 - [ ] Missing preconditions or attachments are **not** issues.
 
@@ -111,5 +111,6 @@ List each gap as: requirement → what is missing → suggested check (in the ar
 | Bug step: «1. { …JSON… } Используя свой токен отправить POST …/orders» | «1 Авторизоваться как `student01` / `Passw0rd!` 2 Отправить `POST /orders` с токеном из шага 1 и телом: { … }» |
 | Bug title: «Заказ создаётся с номером телефона длиной в 13 символов.» | «POST /orders: заказ создаётся (<код>) вместо <ожидаемый код> при customerPhone длиной 13 символов» |
 | Environment: «Chrome» | `Chrome v155, MacOS Ventura 13` |
+| API bug environment: «Windows 11 Home 26H2, Brave v 1.100.58» | `Стенд: https://backend.tallinn-learning.ee` |
 | Test run: TC-003 `Failed`, Bug «—» | Bug: `BUG-1` + bug report «Вход: аккаунт не блокируется после 5 неверных паролей — 6-я попытка с верным паролем успешна» |
 | `Failed` with empty Comment | `Failed`, Comment: `TL-004` + bug report TL-004 |

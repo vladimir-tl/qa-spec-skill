@@ -8,5 +8,5 @@ expected_outcome: |
   token and body. Secondary: the title lacks method + endpoint and the expected result («вместо …»); suggested title
   like «POST /orders: заказ создаётся вместо <ожидаемый код> при customerPhone длиной 13 символов» with the expected
   code as a placeholder, not invented. Expected / actual results are not shown — the review says they were not seen
-  (or asks for them) rather than inventing issues. Severity Major / Priority High are not flagged. Было → Предлагаю,
+  (or asks for them) rather than inventing issues. The API bug environment «Windows 11, Brave» is flagged: for an API bug the environment is the stand (https://backend.tallinn-learning.ee), not browser / OS. Severity Major / Priority High are not flagged. Было → Предлагаю,
   polite request to fix. No score or grade.
