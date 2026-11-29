@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: review-bug-report-postman-steps-any-order
+expected_outcome: |
+  A review in Russian of an API bug report (real student example; expected / actual not shown).
+  Title: reads like a test case, not a bug — «попытка» is a filler word and it is unclear what went wrong; suggest
+  naming the actual behavior with method + endpoint, e.g. «PUT /orders/{id}/status: статус меняется на DELIVERED без
+  начала доставки», asking the student to confirm the actual behavior rather than inventing it.
+  Environment «—» is empty: for an API bug it should be the stand (https://backend.tallinn-learning.ee).
+  Steps: Postman UI clicks (tabs Authorization / Body, Send) instead of requests; one request split over 4 steps;
+  auth comes after the request; «любой заказ» is not reproducible and hides the needed order state (delivery not
+  started); courier login data missing; step 5 «Проверить код ответа…» is a check, not a step — belongs to expected /
+  actual (and «наличие токена» looks out of place for a status update). Suggested steps: 1 log in as courier with
+  concrete data / placeholders, 2 send PUT /orders/<id>/status for an order whose delivery has not started, with the
+  token and body {"status": "DELIVERED"}. Expected / actual not seen — not invented. Severity / Priority not flagged.
+  Было → Предлагаю, polite request. No score or grade.
