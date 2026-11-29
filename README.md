@@ -15,6 +15,16 @@ Get the latest `qa-test-docs-<version>.zip` from [Releases](https://github.com/v
 
 ## Install
 
+### Quick install with npx (Claude Code, Codex, Cursor and other agents)
+
+If you have Node.js, one command downloads the skill straight from GitHub — no zip needed:
+
+```bash
+npx skills add vladimir-tl/qa-spec-skill
+```
+
+It asks which agent to install for and whether to install globally or into the current project. To update later, run the same command again. This does not work for claude.ai and ChatGPT — use the zip for them (see below).
+
 ### claude.ai (web and desktop app)
 
 1. Turn on code execution: **Settings → Capabilities → Code execution and file creation**. Skills don't work without it.
@@ -74,7 +84,7 @@ For a review, paste your work:
 
 Check which version you have: it's in `SKILL.md`, the `version:` line at the top. What changed between versions is in [CHANGELOG.md](CHANGELOG.md).
 
-To update, remove the old version and install the new zip the same way:
+To update, remove the old version and install the new zip the same way (if you installed with npx, just run `npx skills add vladimir-tl/qa-spec-skill` again):
 
 - **claude.ai / ChatGPT** — delete the skill from the Skills list, then upload the new zip.
 - **Claude Code / Codex** — delete the `qa-test-docs` folder, then unpack the new zip.
@@ -85,8 +95,8 @@ If the skill gives a wrong or strange answer, [open an issue](https://github.com
 
 ## For maintainers
 
-- Rules and decisions: [SPEC.md](SPEC.md). Skill: `skills/qa-test-docs/`. Test prompts: `skills/qa-test-docs/evals/`.
+- Rules and decisions: [SPEC.md](SPEC.md). Skill: `skills/qa-test-docs/`. Test prompts: `evals/` — kept outside the skill folder so `npx skills add` does not install them. The repo root is a Claude Code plugin (`.claude-plugin/plugin.json`), so run them with `claude plugin eval .` from the repo root.
 - Release:
-  1. Bump `metadata.version` in `skills/qa-test-docs/SKILL.md` and add a section to `CHANGELOG.md`.
-  2. `./scripts/build-zip.sh` → `dist/qa-test-docs-<version>.zip` (without `evals/`).
+  1. Bump `metadata.version` in `skills/qa-test-docs/SKILL.md` and `version` in `.claude-plugin/plugin.json`, and add a section to `CHANGELOG.md`.
+  2. `./scripts/build-zip.sh` → `dist/qa-test-docs-<version>.zip`.
   3. `git tag v<version> && git push --tags`, then create a GitHub Release for the tag and attach the zip.

@@ -189,7 +189,7 @@ Test Steps:
 
 - [x] Собрать требования и шаблоны курса
 - [x] Написать первую версию скилла — `skills/qa-test-docs/`
-- [x] Заготовка evals — `skills/qa-test-docs/evals/` (26 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
+- [x] Заготовка evals — `evals/` в корне репозитория (вне папки скилла, чтобы `npx skills add` их не ставил; корень — плагин Claude Code, запуск `claude plugin eval .`) (26 сценариев, проверки-заглушки; в `review-test-case-title-only-ru`, `-en`, `review-forwarded-english-work-ru-note` — точные проверки и эталонные ответы; в `review-test-case-vague-object-and-outcome` и `review-test-case-title-missing-outcome-only` — точные проверки без эталона)
 - [ ] **Evals: согласовать сценарии и дописать сценарии до 10–15** (покрыть все правила из этого файла)
 - [ ] **Evals: заменить заглушки в `graders/` на точные проверки** — по одному утверждению на файл
 - [ ] **Evals: прогнать** через `skill-creator` (Claude Code) или `claude plugin eval . --allow-tools Write,Edit,Bash` из папки скилла
@@ -197,5 +197,5 @@ Test Steps:
 - [ ] Поправить скилл по результатам evals
 - [ ] Проверить решения, которые я добавил сам: раздел «Что хорошо» в ревью, описания Severity, «парные проверки», таблица типовых ошибок
 - [ ] Дополнить типовые ошибки реальными работами студентов (когда будут) — получены плохие названия API-багов (eval `review-bug-titles-api-vague`) и тест-кейс с плохим названием и предусловием (eval `review-test-case-courier-limit-preconditions`), шаг с кликами в Postman (eval `review-test-case-api-step-tool-clicks`), слово-паразит «Пробуем» в названии (eval `review-test-case-title-filler-word`), «регистрация» вместо входа + Postman (eval `review-test-case-student-login-postman`), хороший чек-лист CL-1 (eval `review-good-checklist-no-invented-issues`), прогон тест-кейсов с Failed без бага (eval `review-test-run-failed-without-bug`), хороший прогон с багом (eval `review-test-run-checklist-with-bug-ok`), баг-репорт с JSON до действия (eval `review-bug-report-api-step-order`), баг-репорт с кликами Postman и «любым заказом» (eval `review-bug-report-postman-steps-any-order`), UI-баг по макету с несколькими проблемами (eval `review-bug-report-ui-font-multiple-issues`), баг с требованиями вместо фактов (eval `review-bug-report-requirements-as-actual`)
-- [x] Подключение: README с установкой для claude.ai, Claude Code, Codex, ChatGPT (Business+; на Plus — Custom GPT), zip собирает `scripts/build-zip.sh` (без `evals/`)
+- [x] Подключение: README с установкой для claude.ai, Claude Code, Codex, ChatGPT (Business+; на Plus — Custom GPT), zip собирает `scripts/build-zip.sh`; установка через `npx skills add vladimir-tl/qa-spec-skill`
 - [ ] Версии: `metadata.version` в SKILL.md + CHANGELOG.md; первый релиз v1.0.0 — тег и GitHub Release с zip

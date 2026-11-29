@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds dist/qa-test-docs-<version>.zip for upload to claude.ai / ChatGPT.
-# The archive has the skill folder at the top level and leaves out evals/.
+# The archive has the skill folder at the top level (evals/ live in the repo root, not in the skill).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
