@@ -49,7 +49,7 @@ Formula: **`<object / action> <outcome> <condition>`**
 | `Deleted order not found by search` | `search for deleted order` | Same — add only the outcome |
 | `Order status lookup failed with 404 for incorrect tracking code` | `status validation with incorrect tracking code` | Has a condition, but the object is vague and there is no outcome |
 
-If the requirements do not say what the outcome is (e.g. what happens on repeated deletion), the title cannot be written — ask (Create mode) or write `[clarify: expected outcome]` (Review mode).
+If the requirements do not say what the outcome is (e.g. what happens on repeated deletion), the title cannot be written — write `[clarify: expected outcome]` in the Suggested version.
 
 RU: `Заказ успешно создан с заполненными обязательными полями` / `Заказ не создаётся без обязательных полей`.
 
@@ -113,4 +113,4 @@ Preconditions:  Account exists: username `customer@test.com`, password `Passw0rd
 | 4 | Click 'Login' button      | Error "Invalid username or password" is shown; user stays on the login page |
 ```
 
-If the exact error text is not in the requirements, ask the student (Create mode) or write `[clarify: error text]`.
+If the exact error text is not in the requirements, write `[clarify: error text]`.

@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: english-request-english-reply
-expected_outcome: |
-  Test cases in English in the course format: TC-NNN IDs, Title, Preconditions with concrete data,
-  and every step has both Action and Expected Result. Positive and negative scenarios are separate test cases.
-  There is no Priority field. A short "Why it looks like this" section follows.

@@ -7,6 +7,11 @@ Versioning:
 - **Minor** (1.**1**.0) — a new rule or check, a new supported input.
 - **Major** (**2**.0.0) — changed templates or field names, so old outputs no longer match.
 
+## [1.2.0] — 2026-11-30
+
+- **Review only.** Create mode is removed: the skill no longer writes checklists, test cases or bug reports. On a "write …" request it says so and asks the student to send their own version for review.
+- Descriptions in `SKILL.md`, README and the plugin manifests now say the skill reviews, not writes.
+
 ## [1.1.0] — 2026-11-29
 
 - Test case titles: one title = one transition / one value — a title that lists two status transitions or two values is split into two cases.

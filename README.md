@@ -1,6 +1,6 @@
 # QA Test Docs — a skill for QA students
 
-An AI skill that helps you **write and review test documentation**: checklists, test cases and bug reports. It works from text requirements, user stories or API specs (OpenAPI / Postman), and replies in Russian or English — whichever you write in.
+An AI skill that **reviews your test documentation**: checklists, test cases and bug reports. It does not write them for you — you write, it finds the problems and explains how to fix each one. It works in English and Russian and replies in the language you write in.
 
 The skill is plain instructions (Markdown files), no scripts. It runs in claude.ai, Claude Code, ChatGPT and Codex.
 
@@ -15,23 +15,15 @@ Paste a checklist, test cases or a bug report — the skill finds wording proble
 - a title condition written as the tester's action instead of a state;
 - an Expected Result that contradicts its Action (e.g. clicking a button that is disabled);
 - missing or untestable expected results;
-- gaps in coverage, if you also give the requirements.
+- a bug report with missing steps, environment or a vague title.
 
-### Write test documentation from requirements
+### Check coverage against the requirements
 
-- **Checklists** — from a requirement, user story or API spec.
-- **Test cases** — with preconditions, steps and expected results.
-- **Bug reports** — from your notes on what went wrong.
-
-Before writing, the skill asks about gaps in the requirements (limits, error messages, roles, empty values…) and explains why each question matters for testing. After writing, it explains which test design techniques it used (boundary values, equivalence classes and so on) and why.
+Add the requirements — text, a user story or an API spec (OpenAPI / Postman) — and the skill also points out what your docs do not cover: missing negative checks, boundary values, error codes and so on.
 
 ### Check run results
 
 Paste a checklist or a test run with statuses (Passed / Failed with bug IDs) — the skill checks that every Failed item has a bug ID, that each bug ID has a matching bug report, and that the report really describes the failed check.
-
-### Test an API
-
-Give it an OpenAPI spec or a Postman collection — it builds checks for status codes, required fields, validation and other API-specific cases.
 
 ## How to start
 
@@ -115,37 +107,31 @@ This works a bit worse than a real skill, but it's the same rules.
 
 Start a new chat and send:
 
-> Write a checklist for a login form: email and password, password 8–20 characters.
+> Review my test cases: TC-001 "Check login" — Steps: enter data, click Login. Expected: everything works.
 
-The skill should first ask you about unclear requirements (for example, which email formats are valid), and only then write the checklist. If you get a checklist right away with no questions, the skill is probably not on.
+The skill should point out the vague title, steps and expected result, each with a "Was → Suggested" fix and no score. If you get a generic answer or a rewritten test case, the skill is probably not on.
 
 ## Examples
 
-**Review wording**
+**Review a checklist**
 
-> Review my test cases: TC-001 "Check login" — Steps: enter data, click Login. Expected: everything works.
+> Review my checklist for the registration form: 1. Check registration; 2. Name field works; 3. Password is validated.
 
-> Проверь мои тест-кейсы: …
+**Review test cases against requirements**
 
-**Write a checklist**
+> Review my test cases for the cart. Requirements: up to 10 items, the "Checkout" button is disabled when the cart is empty. Test cases: (paste them)
 
-> Write a checklist for the registration form. Requirements: name 2–30 letters, email, password 8–20 characters with at least one digit.
+**Review a bug report**
 
-**Write test cases**
-
-> Напиши тест-кейсы для корзины: можно добавить до 10 товаров, при пустой корзине кнопка «Оформить» неактивна.
-
-**Write a bug report**
-
-> Оформи баг: на странице оплаты в Chrome 131, macOS 15, после нажатия «Оплатить» с пустым номером карты страница зависает, ошибки нет.
+> Review my bug report: "Payment broken". Steps: go to payment, click Pay. Actual: nothing works.
 
 **Check run results**
 
 > Check my checklist run: 1. Login with valid data — Passed; 2. Login with empty password — Failed; 3. Password 7 characters — Failed, BUG-12.
 
-**Test an API**
+**Review API test cases**
 
-> Write test cases for this endpoint: (paste the OpenAPI spec or a Postman request)
+> Review my test cases for this endpoint: (paste the OpenAPI spec or Postman request, then your test cases)
 
 ## Update
 

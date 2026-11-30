@@ -66,6 +66,6 @@ EN labels: Steps to reproduce · Expected result · Actual result · Environment
 - Preconditions and attachments are not part of this template — their absence is not an issue.
 - **One bug report = one problem.** A report listing font sizes of 8 elements plus «Page sections should be ordered according to Figma» is several problems: split by defect (each wrong element, or one report per element type if the cause is clearly shared), and the section order is a separate bug.
 
-## When creating
+## Missing facts
 
-If something needed is missing (exact steps, error text, environment, expected behavior), ask the student before writing. Suggest Severity and Priority and briefly explain the choice in the "Why it looks like this" section.
+If the report lacks something needed (exact steps, error text, environment, expected behavior), do not invent it: point it out and ask the student to add it. If Severity or Priority looks wrong, say which value fits and why.
